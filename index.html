@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desenvolvedor Front-end | UI/UX Designer & Specialist</title>
+    <meta name="description" content="Portfólio de Desenvolvedor Front-end especializado em interfaces modernas, performance e UX/UI Design.">
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons (via CDN para simplicidade) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --primary: #2563EB;
+            --bg: #FFFFFF;
+            --text-main: #111827;
+            --text-muted: #4B5563;
+            --gray-light: #F3F4F6;
+            --gray-border: #E5E7EB;
+            --black: #000000;
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            --max-width: 1100px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* --- Reusable Components --- */
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 100px 0;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: var(--transition);
+        }
+
+        section.reveal {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.8rem 1.8rem;
+            border-radius: 8px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+            font-size: 0.95rem;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: var(--black);
+            color: white;
+            border: 1px solid var(--black);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.2);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--gray-border);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--gray-light);
+            transform: translateY(-2px);
+        }
+
+        .badge {
+            background: var(--gray-light);
+            color: var(--text-muted);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* --- Navigation --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--gray-border);
+        }
+
+        nav .container {
+            height: 70px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.2rem;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* --- Hero --- */
+        .hero {
+            padding-top: 180px;
+            padding-bottom: 120px;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            align-items: center;
+            gap: 4rem;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .hero-visual {
+            position: relative;
+            background: var(--gray-light);
+            height: 400px;
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 1px solid var(--gray-border);
+        }
+
+        .code-window {
+            width: 80%;
+            background: #1e1e1e;
+            border-radius: 12px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+            padding: 20px;
+            font-family: 'Courier New', Courier, monospace;
+            color: #d4d4d4;
+            font-size: 14px;
+        }
+
+        /* --- Sobre Mim --- */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        /* --- Diferenciais --- */
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .card {
+            padding: 2.5rem;
+            border: 1px solid var(--gray-border);
+            border-radius: 20px;
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transform: translateY(-5px);
+        }
+
+        .card i {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .card h3 {
+            margin-bottom: 1rem;
+            font-size: 1.25rem;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* --- Stack --- */
+        .stack-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 1rem;
+            text-align: center;
+        }
+
+        .stack-item {
+            padding: 1.5rem;
+            background: var(--gray-light);
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: var(--transition);
+        }
+
+        .stack-item:hover {
+            background: var(--black);
+            color: white;
+        }
+
+        /* --- Processo --- */
+        .timeline {
+            margin-top: 3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .timeline-step {
+            display: flex;
+            gap: 2rem;
+            padding-bottom: 2rem;
+            border-left: 2px solid var(--gray-border);
+            padding-left: 2rem;
+            position: relative;
+        }
+
+        .timeline-step::before {
+            content: '';
+            position: absolute;
+            left: -7px;
+            top: 0;
+            width: 12px;
+            height: 12px;
+            background: var(--primary);
+            border-radius: 50%;
+        }
+
+        .step-content h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* --- Projetos --- */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+        }
+
+        .project-card {
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid var(--gray-border);
+        }
+
+        .project-img {
+            width: 100%;
+            aspect-ratio: 16/10;
+            background: #eee;
+            background-image: linear-gradient(45deg, #f3f4f6 25%, #e5e7eb 50%, #f3f4f6 75%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #999;
+        }
+
+        .project-info {
+            padding: 2rem;
+        }
+
+        .project-tags {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .project-info h3 {
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        /* --- Experience --- */
+        .exp-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 2rem 0;
+            border-bottom: 1px solid var(--gray-border);
+        }
+
+        /* --- CTA --- */
+        .cta {
+            text-align: center;
+            background: var(--black);
+            color: white;
+            border-radius: 40px;
+            padding: 100px 40px;
+            margin-bottom: 100px;
+        }
+
+        .cta h2 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.03em;
+        }
+
+        .cta p {
+            font-size: 1.2rem;
+            opacity: 0.8;
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* --- Footer --- */
+        footer {
+            padding: 50px 0;
+            border-top: 1px solid var(--gray-border);
+            text-align: center;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-links a {
+            color: var(--text-muted);
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            color: var(--primary);
+        }
+
+        /* --- Mobile Responsive --- */
+        @media (max-width: 968px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding-top: 140px;
+            }
+            .hero h1 { font-size: 2.8rem; }
+            .hero-btns { justify-content: center; }
+            .about-content, .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            .exp-item {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="container">
+            <div class="logo">WELTON RODRIGUES</div>
+            <ul class="nav-links">
+                <li><a href="#about">Sobre</a></li>
+                <li><a href="#projects">Projetos</a></li>
+                <li><a href="#contact" class="btn btn-primary" style="padding: 0.5rem 1rem;">Contato</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- HERO -->
+        <section class="hero reveal">
+            <div class="hero-content">
+                <span class="badge">Front-end Specialist</span>
+                <h1>Interfaces que unem código, estratégia e design.</h1>
+                <p>Desenvolvedor Front-end especializado na criação de interfaces modernas, landing pages e experiências digitais que unem performance, usabilidade e um design de alto nível.</p>
+                <div class="hero-btns">
+                    <a href="#projects" class="btn btn-primary">Ver Projetos</a>
+                    <a href="#contact" class="btn btn-outline">Entrar em Contato</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="code-window">
+                    <span style="color: #c678dd;">const</span> <span style="color: #e06c75;">developer</span> = {<br>
+                    &nbsp;&nbsp;name: <span style="color: #98c379;">'RSS Digital'</span>,<br>
+                    &nbsp;&nbsp;role: <span style="color: #98c379;">'Front-end'</span>,<br>
+                    &nbsp;&nbsp;skills: [<span style="color: #98c379;">'Angular'</span>, <span style="color: #98c379;">'UX/UI'</span>],<br>
+                    &nbsp;&nbsp;focus: <span style="color: #98c379;">'Premium Interfaces'</span><br>
+                    };
+                </div>
+            </div>
+        </section>
+
+        <!-- SOBRE MIM -->
+        <section id="about" class="reveal">
+            <div class="about-content">
+                <div>
+                    <span class="badge">Trajetória</span>
+                    <h2 class="section-title">Transformando ideias em experiências digitais.</h2>
+                </div>
+                <div class="about-text">
+                    <p>Sou Desenvolvedor Front-end formado em Análise e Desenvolvimento de Sistemas e atualmente atuo na <strong>RSS Digital</strong>, desenvolvendo soluções focadas em conversão e usabilidade.</p>
+                    <p>Minha trajetória começou no Design, onde acumulei mais de <strong>sete anos de experiência</strong>. Essa bagagem fortaleceu minha percepção estética, domínio de tipografia e hierarquia visual.</p>
+                    <p>Hoje, equilibro qualidade técnica com excelência visual, utilizando tecnologias modernas e IA para acelerar a entrega de valor.</p>
+                </div>
+            </div>
+
+            <div class="grid-cards">
+                <div class="card">
+                    <i data-lucide="code-2" size="32"></i>
+                    <h3>Front-end</h3>
+                    <p>Interfaces modernas utilizando HTML, CSS, JavaScript e Angular com foco em código limpo.</p>
+                </div>
+                <div class="card">
+                    <i data-lucide="layout" size="32"></i>
+                    <h3>UX/UI</h3>
+                    <p>Design centrado no usuário para criar fluxos intuitivos e interfaces apaixonantes.</p>
+                </div>
+                <div class="card">
+                    <i data-lucide="zap" size="32"></i>
+                    <h3>Performance</h3>
+                    <p>Otimização de velocidade e SEO para garantir que sua landing page performe no Google.</p>
+                </div>
+                <div class="card">
+                    <i data-lucide="pen-tool" size="32"></i>
+                    <h3>Design</h3>
+                    <p>Sólida experiência em identidades visuais e direção de arte para produtos digitais.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- STACK -->
+        <section class="reveal">
+            <h2 class="section-title" style="text-align:center;">Tech Stack</h2>
+            <div class="stack-grid">
+                <div class="stack-item">HTML5</div>
+                <div class="stack-item">CSS3</div>
+                <div class="stack-item">JavaScript</div>
+                <div class="stack-item">TypeScript</div>
+                <div class="stack-item">Angular</div>
+                <div class="stack-item">Git / GitHub</div>
+                <div class="stack-item">REST API</div>
+                <div class="stack-item">Figma</div>
+                <div class="stack-item">Photoshop</div>
+                <div class="stack-item">VS Code</div>
+                <div class="stack-item">AI Tools</div>
+                <div class="stack-item">Bootstrap</div>
+            </div>
+        </section>
+
+        <!-- PROCESSO -->
+        <section class="reveal">
+            <h2 class="section-title">Workflow Profissional</h2>
+            <div class="timeline">
+                <div class="timeline-step">
+                    <div class="step-content">
+                        <h4>Descoberta & Planejamento</h4>
+                        <p>Entendimento profundo dos objetivos de negócio e definição de wireframes.</p>
+                    </div>
+                </div>
+                <div class="timeline-step">
+                    <div class="step-content">
+                        <h4>Design de Alta Fidelidade</h4>
+                        <p>Criação do visual no Figma focando em estética premium e consistência.</p>
+                    </div>
+                </div>
+                <div class="timeline-step">
+                    <div class="step-content">
+                        <h4>Desenvolvimento</h4>
+                        <p>Transformação do design em código limpo, responsivo e performático.</p>
+                    </div>
+                </div>
+                <div class="timeline-step">
+                    <div class="step-content">
+                        <h4>Otimização e Entrega</h4>
+                        <p>Testes rigorosos, SEO e deploy final para o cliente.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJETOS -->
+        <section id="projects" class="reveal">
+            <h2 class="section-title">Projetos Selecionados</h2>
+            <div class="projects-grid">
+                <!-- Projeto 1 -->
+                <div class="project-card">
+                    <div class="project-img">Nexus Dashboard</div>
+                    <div class="project-info">
+                        <div class="project-tags">
+                            <span class="badge">Angular</span>
+                            <span class="badge">TypeScript</span>
+                        </div>
+                        <h3>Nexus Finance System</h3>
+                        <p>Plataforma SaaS para gestão financeira com visualização de dados complexos em tempo real.</p>
+                        <div class="hero-btns" style="margin-top: 1.5rem;">
+                            <a href="#" class="btn btn-outline">Preview</a>
+                            <a href="#" class="btn btn-outline"><i data-lucide="github"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Projeto 2 -->
+                <div class="project-card">
+                    <div class="project-img">Vanguard LP</div>
+                    <div class="project-info">
+                        <div class="project-tags">
+                            <span class="badge">HTML/CSS</span>
+                            <span class="badge">JavaScript</span>
+                        </div>
+                        <h3>Vanguard Real Estate</h3>
+                        <p>Landing page de alto luxo focada em conversão para mercado imobiliário premium.</p>
+                        <div class="hero-btns" style="margin-top: 1.5rem;">
+                            <a href="#" class="btn btn-outline">Preview</a>
+                            <a href="#" class="btn btn-outline"><i data-lucide="github"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Outros projetos como placeholders -->
+                <div class="project-card">
+                    <div class="project-img">EcoSmart App</div>
+                    <div class="project-info">
+                        <div class="project-tags"><span class="badge">UX/UI</span></div>
+                        <h3>EcoSmart Home</h3>
+                        <p>Interface para controle de dispositivos inteligentes focado em sustentabilidade.</p>
+                        <div class="hero-btns" style="margin-top: 1.5rem;">
+                            <a href="#" class="btn btn-outline">Preview</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-img">Aurora Shop</div>
+                    <div class="project-info">
+                        <div class="project-tags"><span class="badge">E-commerce</span></div>
+                        <h3>Aurora Boutique</h3>
+                        <p>Experiência de compra fluida e minimalista para marca de moda de luxo.</p>
+                        <div class="hero-btns" style="margin-top: 1.5rem;">
+                            <a href="#" class="btn btn-outline">Preview</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXPERIÊNCIA -->
+        <section class="reveal">
+            <h2 class="section-title">Carreira</h2>
+            <div class="exp-item">
+                <div>
+                    <h3 style="font-size: 1.4rem;">RSS Digital</h3>
+                    <p style="color: var(--primary); font-weight: 600;">Front-end Dev & Web Designer</p>
+                </div>
+                <div style="max-width: 500px;">
+                    <p>Desenvolvimento de landing pages de alta performance, interfaces responsivas e Design Systems. Foco em marketing digital e otimização de conversão.</p>
+                </div>
+            </div>
+            <div class="exp-item">
+                <div>
+                    <h3 style="font-size: 1.4rem;">Design Independente</h3>
+                    <p style="color: var(--primary); font-weight: 600;">Designer Sênior (7+ anos)</p>
+                </div>
+                <div style="max-width: 500px;">
+                    <p>Criação de identidades visuais, interfaces de usuário e materiais digitais para marcas em diversos setores.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CALL TO ACTION -->
+        <section id="contact" class="cta reveal">
+            <span class="badge" style="background: rgba(255,255,255,0.1); color: white;">Disponível para Projetos</span>
+            <h2>Vamos construir algo incrível?</h2>
+            <p>Estou disponível para oportunidades como Desenvolvedor Front-end e para projetos de desenvolvimento web e interfaces digitais de alto nível.</p>
+            <a href="mailto:seuemail@exemplo.com" class="btn" style="background: white; color: black; padding: 1.2rem 2.5rem; font-size: 1.1rem;">Entrar em Contato</a>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="social-links">
+                <a href="#">GitHub</a>
+                <a href="#">LinkedIn</a>
+                <a href="#">Instagram</a>
+            </div>
+            <p style="font-size: 0.8rem; color: var(--text-muted);">© <span id="year"></span> — Desenvolvido com precisão e design.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Inicializar ícones do Lucide
+        lucide.createIcons();
+
+        // Atualizar ano do footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Animação de Scroll (Intersection Observer)
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('reveal');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Efeito Navbar no Scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.style.padding = '0.5rem 0';
+                nav.style.boxShadow = '0 10px 30px rgba(0,0,0,0.05)';
+            } else {
+                nav.style.padding = '1rem 0';
+                nav.style.boxShadow = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
