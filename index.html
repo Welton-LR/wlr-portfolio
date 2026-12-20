@@ -263,10 +263,10 @@
       background: linear-gradient(to bottom, var(--orange), transparent);
     }
 
-    /* ==================== SOBRE MIM (Página 5) ==================== */
+    /* ==================== SOBRE MIM — CARD ÚNICO MODERNO ==================== */
     .about-section {
       background-color: var(--bg-charcoal);
-      padding: 100px 0;
+      padding: 84px 0;
       position: relative;
     }
 
@@ -274,132 +274,192 @@
       display: flex;
       align-items: center;
       gap: 14px;
-      margin-bottom: 48px;
+      margin-bottom: 36px;
     }
 
     .accent-bar {
       width: 6px;
-      height: 36px;
+      height: 32px;
       background-color: var(--orange);
       border-radius: 2px;
     }
 
-    .accent-bar--blue {
-      background-color: var(--blue-vivid);
-    }
-
     .section-title {
-      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+      font-size: clamp(1.7rem, 3.2vw, 2.3rem);
       font-weight: 700;
       letter-spacing: -0.02em;
     }
 
-    .about-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 36px;
-      align-items: stretch;
-    }
-
-    /* Card 1: Cartão de perfil social (Página 5 esquerda) */
-    .profile-card {
+    .about-card {
+      max-width: 940px;
+      margin: 0 auto;
       background-color: var(--white);
       color: var(--bg-black);
-      border-radius: 24px;
+      border-radius: 26px;
       overflow: hidden;
-      display: flex;
-      flex-direction: column;
+      display: grid;
+      grid-template-columns: 340px 1fr;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
-    }
-
-    .profile-card-banner {
-      height: 165px;
-      background: var(--gradient-card-header);
       position: relative;
     }
 
-    .profile-avatar-circle {
-      width: 118px;
-      height: 118px;
-      border-radius: 50%;
-      background-color: var(--bg-black);
-      border: 4px solid var(--white);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    /* Faixa superior com o degradê da marca */
+    .about-card::before {
+      content: "";
       position: absolute;
-      left: 50%;
-      bottom: -54px;
-      transform: translateX(-50%);
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: var(--gradient-card-header);
+      z-index: 4;
     }
 
-    .profile-avatar-circle svg {
-      width: 62px;
-      height: auto;
+    .about-photo-col {
+      position: relative;
+      background: radial-gradient(circle at 60% 35%, #3a3532 0%, #141414 72%, #020202 100%);
+      min-height: 370px;
+      overflow: hidden;
     }
 
-    .profile-card-body {
-      padding: 72px 34px 36px;
+    .about-photo-col img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .about-watermark {
+      position: absolute;
+      top: 22px;
+      left: 22px;
+      width: 38px;
+      z-index: 2;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.4));
+    }
+
+    .about-info-col {
+      padding: 36px 40px;
       display: flex;
       flex-direction: column;
-      flex: 1;
+      justify-content: center;
+    }
+
+    .about-top-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      align-self: flex-start;
+      padding: 5px 12px 5px 6px;
+      border-radius: 999px;
+      background-color: var(--gray-light);
+      color: var(--bg-black);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .about-badge-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background-color: var(--bg-black);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .about-badge-dot svg {
+      width: 12px;
+      height: auto;
     }
 
     .profile-name-row {
       display: flex;
       align-items: center;
       gap: 10px;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .profile-name {
-      font-size: 1.75rem;
-      font-weight: 700;
+      font-size: clamp(1.55rem, 2.5vw, 1.95rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
       color: var(--bg-black);
     }
 
     .verified-badge {
-      width: 24px;
-      height: 24px;
+      width: 22px;
+      height: 22px;
       color: #3897f0;
       flex-shrink: 0;
     }
 
-    .profile-role {
-      font-size: 1.05rem;
-      font-weight: 500;
-      color: var(--bg-charcoal);
-      margin-bottom: 6px;
-    }
-
-    .profile-location {
-      font-size: 0.96rem;
-      color: #666;
-      margin-bottom: 22px;
+    .profile-meta {
       display: flex;
       align-items: center;
-      gap: 8px;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.94rem;
+      color: #555;
+      margin-bottom: 18px;
+    }
+
+    .profile-role {
+      font-weight: 600;
+      color: var(--blue-vivid);
+    }
+
+    .meta-sep {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background-color: var(--orange);
     }
 
     .profile-bio {
-      font-size: 0.98rem;
-      color: #3a3a3a;
-      line-height: 1.65;
-      margin-bottom: 28px;
-      flex: 1;
+      font-size: 0.96rem;
+      color: #363636;
+      line-height: 1.62;
+      margin-bottom: 22px;
+    }
+
+    .about-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .about-tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--bg-charcoal);
+      background-color: var(--gray-light);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .about-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
     .btn-contact-black {
-      display: block;
-      width: 100%;
-      text-align: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       text-decoration: none;
       background-color: var(--bg-black);
       color: var(--white);
       font-weight: 600;
-      font-size: 1rem;
-      padding: 15px 24px;
+      font-size: 0.95rem;
+      padding: 12px 28px;
       border-radius: 999px;
       transition: background-color 0.25s ease, transform 0.2s ease;
     }
@@ -409,91 +469,23 @@
       transform: translateY(-2px);
     }
 
-    /* Card 2: Retrato do profissional (Página 5 direita) */
-    .portrait-card {
-      background-color: var(--white);
-      border-radius: 24px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
-    }
-
-    .portrait-image-area {
-      position: relative;
-      flex: 1;
-      min-height: 360px;
-      background: radial-gradient(circle at 60% 40%, #3a3532 0%, #141414 70%, #0a0a0a 100%);
-      display: flex;
+    .btn-portfolio-outline {
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
-    }
-
-    .portrait-watermark {
-      position: absolute;
-      top: 26px;
-      left: 26px;
-      width: 48px;
-      z-index: 2;
-    }
-
-    .portrait-image-area img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    /* Estilo do placeholder quando ainda não houver imagem */
-    .image-placeholder {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 28px;
-      color: rgba(234, 234, 236, 0.72);
-      gap: 12px;
-      width: 100%;
-      height: 100%;
-    }
-
-    .image-placeholder svg {
-      width: 44px;
-      height: 44px;
-      opacity: 0.55;
-    }
-
-    .image-placeholder span {
-      font-size: 0.92rem;
-      max-width: 240px;
-    }
-
-    .image-placeholder small {
-      font-size: 0.78rem;
-      color: var(--orange);
-      background: rgba(245, 101, 47, 0.12);
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-
-    .portrait-footer {
-      padding: 26px 30px;
-      text-align: center;
-      background-color: var(--white);
+      text-decoration: none;
       color: var(--bg-black);
+      border: 1.5px solid rgba(2, 2, 2, 0.22);
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 11px 24px;
+      border-radius: 999px;
+      transition: border-color 0.25s ease, color 0.25s ease;
     }
 
-    .portrait-footer h3 {
-      font-size: 1.5rem;
-      font-weight: 700;
-    }
-
-    .portrait-footer p {
-      font-size: 0.92rem;
-      color: #666;
-      margin-top: 2px;
+    .btn-portfolio-outline:hover {
+      border-color: var(--orange);
+      color: var(--orange);
     }
 
     /* ==================== PORTFÓLIO / PROJETOS (Página 8) ==================== */
@@ -528,7 +520,7 @@
       margin-top: 6px;
     }
 
-    /* Filtros de categoria (conectados com o menu: Identidade Visual / Ilustração) */
+    /* Filtros de categoria */
     .filter-tabs {
       display: flex;
       gap: 10px;
@@ -971,7 +963,7 @@
     }
 
     .modal-media {
-      height: 300px;
+      height: 320px;
       background: var(--bg-black);
       display: flex;
       align-items: center;
@@ -1011,10 +1003,28 @@
         grid-auto-columns: calc((100% - 24px) / 2);
       }
 
-      .about-grid,
+      .about-card {
+        grid-template-columns: 290px 1fr;
+      }
+
       .services-grid,
       .contact-box {
         grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .about-card {
+        grid-template-columns: 1fr;
+      }
+
+      .about-photo-col {
+        min-height: 290px;
+        max-height: 340px;
+      }
+
+      .about-info-col {
+        padding: 28px 24px;
       }
     }
 
@@ -1114,7 +1124,7 @@
     </a>
   </section>
 
-  <!-- ==================== SOBRE MIM (Página 5) ==================== -->
+  <!-- ==================== SOBRE MIM — CARD ÚNICO MODERNO ==================== -->
   <section id="sobre" class="about-section">
     <div class="container">
       <div class="section-header-dark">
@@ -1122,53 +1132,56 @@
         <h2 class="section-title">Sobre mim</h2>
       </div>
 
-      <div class="about-grid">
-        <!-- Cartão de Perfil (Página 5 esquerda) -->
-        <article class="profile-card">
-          <div class="profile-card-banner">
-            <div class="profile-avatar-circle">
+      <article class="about-card">
+        <!-- Lado esquerdo: Foto com marca d'água -->
+        <div class="about-photo-col">
+          <svg class="about-watermark" viewBox="0 0 120 82" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 6C24 6 33 11 38 26L44 45C47 55 52 62 60 62C67 62 71 56 69 47C66 36 59 25 51 15C67 16 77 24 81 40L83 49C86 58 91 62 98 62C105 62 109 55 106 43C103 31 94 20 82 11C97 14 114 27 118 46C122 65 111 79 94 79C85 79 78 75 74 69C69 75 62 79 52 79C35 79 25 67 17 50L1 14C0 10 3 6 8 6Z" fill="#FFFFFF"/>
+          </svg>
+          <img src="image/welton.webp" alt="Welton Rodrigues" />
+        </div>
+
+        <!-- Lado direito: Informações do perfil -->
+        <div class="about-info-col">
+          <div class="about-top-badge">
+            <span class="about-badge-dot">
               <svg viewBox="0 0 120 82" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M8 6C24 6 33 11 38 26L44 45C47 55 52 62 60 62C67 62 71 56 69 47C66 36 59 25 51 15C67 16 77 24 81 40L83 49C86 58 91 62 98 62C105 62 109 55 106 43C103 31 94 20 82 11C97 14 114 27 118 46C122 65 111 79 94 79C85 79 78 75 74 69C69 75 62 79 52 79C35 79 25 67 17 50L1 14C0 10 3 6 8 6Z" fill="#FFFFFF"/>
               </svg>
-            </div>
+            </span>
+            Branding &amp; IT
           </div>
 
-          <div class="profile-card-body">
-            <div class="profile-name-row">
-              <h3 class="profile-name">Welton Rodrigues</h3>
-              <svg class="verified-badge" viewBox="0 0 24 24" fill="currentColor" aria-label="Verificado">
-                <path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .494.083.964.237 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.916 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484zm-6.616-3.334l-4.334 6.5c-.145.217-.382.334-.625.334-.143 0-.288-.04-.416-.126l-.115-.094-2.415-2.415c-.293-.293-.293-.768 0-1.06s.768-.294 1.06 0l1.77 1.767 3.825-5.74c.23-.345.696-.436 1.04-.207.346.23.44.696.21 1.04z"/>
-              </svg>
-            </div>
-
-            <p class="profile-role">Branding &amp; Web Development</p>
-            <p class="profile-location">Brasília - Brasil 🇧🇷</p>
-
-            <p class="profile-bio">
-              Designer e desenvolvedor focado em criar identidades visuais memoráveis, interfaces digitais estratégicas e soluções completas que unem estética, posicionamento e tecnologia.
-            </p>
-
-            <a href="#contato" class="btn-contact-black">Contato</a>
-          </div>
-        </article>
-
-        <!-- Cartão de Retrato (Página 5 direita) -->
-        <article class="portrait-card">
-          <div class="portrait-image-area">
-            <svg class="portrait-watermark" viewBox="0 0 120 82" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M8 6C24 6 33 11 38 26L44 45C47 55 52 62 60 62C67 62 71 56 69 47C66 36 59 25 51 15C67 16 77 24 81 40L83 49C86 58 91 62 98 62C105 62 109 55 106 43C103 31 94 20 82 11C97 14 114 27 118 46C122 65 111 79 94 79C85 79 78 75 74 69C69 75 62 79 52 79C35 79 25 67 17 50L1 14C0 10 3 6 8 6Z" fill="#FFFFFF"/>
+          <div class="profile-name-row">
+            <h3 class="profile-name">Welton Rodrigues</h3>
+            <svg class="verified-badge" viewBox="0 0 24 24" fill="currentColor" aria-label="Verificado">
+              <path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .494.083.964.237 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.916 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484zm-6.616-3.334l-4.334 6.5c-.145.217-.382.334-.625.334-.143 0-.288-.04-.416-.126l-.115-.094-2.415-2.415c-.293-.293-.293-.768 0-1.06s.768-.294 1.06 0l1.77 1.767 3.825-5.74c.23-.345.696-.436 1.04-.207.346.23.44.696.21 1.04z"/>
             </svg>
-
-            <!-- SUBSTITUA PELA SUA IMAGEM: Descomente a tag <img> abaixo e remova a div .image-placeholder -->
-            <img src="image/welton.webp" alt="Welton Rodrigues" />
           </div>
 
-          <div class="portrait-footer">
-            <h3>Welton Rodrigues</h3>
-            <p>Branding &amp; IT</p>
+          <div class="profile-meta">
+            <span class="profile-role">Branding &amp; Web Development</span>
+            <span class="meta-sep" aria-hidden="true"></span>
+            <span>Brasília - Brasil 🇧🇷</span>
           </div>
-        </article>
-      </div>
+
+          <p class="profile-bio">
+            Designer e desenvolvedor focado em criar identidades visuais memoráveis, interfaces digitais estratégicas e soluções completas que unem estética, posicionamento e tecnologia.
+          </p>
+
+          <div class="about-tags">
+            <span class="about-tag">Identidade Visual</span>
+            <span class="about-tag">Ilustração</span>
+            <span class="about-tag">UI/UX Design</span>
+            <span class="about-tag">Web Development</span>
+          </div>
+
+          <div class="about-actions">
+            <a href="#contato" class="btn-contact-black">Contato</a>
+            <a href="#portfolio" class="btn-portfolio-outline">Ver projetos</a>
+          </div>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -1178,7 +1191,6 @@
       <div class="portfolio-top">
         <div>
           <h2 class="portfolio-heading" id="portfolio-title">Branding</h2>
-          <p class="portfolio-sub">Selecione um projeto para visualizar detalhes ou filtre por especialidade.</p>
         </div>
 
         <div class="filter-tabs" role="tablist" aria-label="Filtrar projetos">
@@ -1198,15 +1210,13 @@
         <div class="carousel-viewport">
           <div class="carousel-track" id="carouselTrack">
 
-            <!-- PROJETO 1 (Inspirado no card esquerdo da Página 8) -->
+            <!-- PROJETO 1 -->
             <article class="project-card project-card--dark"
                      data-category="identidade"
                      data-title="Direção de Arte & Social Media"
                      data-tag="Identidade Visual"
                      data-desc="O design não se resume apenas a elementos gráficos bonitos — estratégia visual aplicada a conteúdo editorial.">
               <div class="project-media">
-                <!-- SUBSTITUA PELA SUA IMAGEM: -->
-                <!-- <img src="assets/projeto-1.jpg" alt="Direção de Arte e Social Media" /> -->
                 <img src="image/social-media.webp" alt="Direção de Arte e Social Media" />
               </div>
               <div class="project-overlay">
@@ -1216,15 +1226,13 @@
               </div>
             </article>
 
-            <!-- PROJETO 2 (Inspirado no card central AC Solar da Página 8) -->
+            <!-- PROJETO 2 -->
             <article class="project-card project-card--blue"
                      data-category="identidade"
                      data-title="AC Solar — Identidade & Papelaria"
                      data-tag="Identidade Visual"
                      data-desc="Construção de marca corporativa, sistema de crachás, papelaria e aplicações em azul institucional.">
               <div class="project-media">
-                <!-- SUBSTITUA PELA SUA IMAGEM: -->
-                <!-- <img src="assets/projeto-2.jpg" alt="AC Solar Identidade Visual" /> -->
                 <img src="image/ac-solar.webp" alt="AC Solar Identidade Visual" />
               </div>
               <div class="project-overlay">
@@ -1234,16 +1242,14 @@
               </div>
             </article>
 
-            <!-- PROJETO 3 (Inspirado no card direito App/UI da Página 8) -->
+            <!-- PROJETO 3 -->
             <article class="project-card project-card--dark"
                      data-category="identidade"
                      data-title="Interface Mobile & Ícone de App"
                      data-tag="Branding & IT"
                      data-desc="Desenvolvimento de ícone de aplicativo, identidade digital e experiência de interface mobile.">
               <div class="project-media">
-                <!-- SUBSTITUA PELA SUA IMAGEM: -->
-                <!-- <img src="assets/projeto-3.jpg" alt="UI Design e Ícone de App" /> -->
-                    <img src="image/nexa.webp" alt="UI Design e Ícone de App" />
+                <img src="image/nexa.webp" alt="UI Design e Ícone de App" />
               </div>
               <div class="project-overlay">
                 <span class="project-category">Branding &amp; IT</span>
@@ -1252,15 +1258,13 @@
               </div>
             </article>
 
-            <!-- PROJETO 4 (Ilustração) -->
+            <!-- PROJETO 4 -->
             <article class="project-card project-card--orange"
                      data-category="ilustracao"
                      data-title="Ilustração Vetorial & Editorial"
                      data-tag="Ilustração"
                      data-desc="Série de ilustrações personalizadas criadas para campanhas digitais e identidade de marca.">
               <div class="project-media">
-                <!-- SUBSTITUA PELA SUA IMAGEM: -->
-                <!-- <img src="assets/projeto-4.jpg" alt="Ilustração Vetorial" /> -->
                 <img src="image/ilustracoes.webp" alt="Ilustração Vetorial" />
               </div>
               <div class="project-overlay">
