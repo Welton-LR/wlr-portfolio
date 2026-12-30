@@ -1081,7 +1081,6 @@
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
-    /* Linha assimétrica para combinar prancha horizontal (4:3) + vertical (3:4) sem cortes */
     .behance-row--asymmetric {
       grid-template-columns: 1.72fr 1fr;
     }
@@ -1139,7 +1138,7 @@
 
     .behance-missing-slot {
       padding: 40px 20px;
-      min-height: 180px;
+      min-height: 160px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -1202,7 +1201,7 @@
 
     .behance-other-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 18px;
     }
 
@@ -1328,10 +1327,6 @@
       .contact-box {
         grid-template-columns: 1fr;
       }
-
-      .behance-other-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
     }
 
     @media (max-width: 760px) {
@@ -1356,10 +1351,6 @@
 
       .behance-footer {
         padding: 28px 20px 32px;
-      }
-
-      .behance-other-grid {
-        grid-template-columns: 1fr;
       }
 
       .behance-category-pill {
@@ -1597,18 +1588,35 @@
               </div>
             </article>
 
-            <!-- PROJETO 4 -->
+            <!-- PROJETO 4: LOGOTIPOS -->
+            <article class="project-card project-card--dark"
+                     data-category="identidade"
+                     data-project-id="logotipos">
+              <div class="project-media">
+                <img src="image/logo-espartano.webp" alt="Logotipos e Marcas" />
+              </div>
+              <div class="project-overlay">
+                <span class="project-category">Identidade Visual</span>
+                <h3 class="project-title">Logotipos &amp; Marcas</h3>
+                <p class="project-desc">
+                  <span>Seleção de 12 projetos de logotipo.</span>
+                  <span class="project-open-hint">Abrir →</span>
+                </p>
+              </div>
+            </article>
+
+            <!-- PROJETO 5 -->
             <article class="project-card project-card--orange"
                      data-category="ilustracao"
                      data-project-id="ilustracao">
               <div class="project-media">
-                <img src="image/ilustracoes.webp" alt="Ilustração Vetorial" />
+                <img src="image/ilustracoes.webp" alt="João de Castelo Verde - Ilustração Editorial" />
               </div>
               <div class="project-overlay">
                 <span class="project-category">Ilustração</span>
-                <h3 class="project-title">Ilustração Editorial</h3>
+                <h3 class="project-title">João de Castelo Verde</h3>
                 <p class="project-desc">
-                  <span>Traço autoral e composição visual.</span>
+                  <span>Ilustração editorial e personagens.</span>
                   <span class="project-open-hint">Abrir →</span>
                 </p>
               </div>
@@ -1726,10 +1734,8 @@
     </div>
 
     <div class="behance-canvas" role="dialog" aria-modal="true">
-      <!-- Galeria em grade estilo Behance -->
       <div class="behance-gallery" id="behanceGallery"></div>
 
-      <!-- Referência aos outros projetos ainda não visualizados -->
       <div class="behance-footer">
         <div class="behance-footer-head">
           <h3 id="behanceOtherHeading">Outros projetos ainda não visualizados</h3>
@@ -1753,12 +1759,18 @@
     document.getElementById('year').textContent = new Date().getFullYear();
 
     // ==================== CONFIGURAÇÃO DAS GALERIAS POR PROJETO ====================
-    // Tipos de linha disponíveis em "rows":
-    // - 'full'       -> 1 imagem em largura total
-    // - 'grid-2'     -> 2 imagens lado a lado
-    // - 'grid-3'     -> 3 imagens lado a lado
-    // - 'asymmetric' -> 1 imagem horizontal + 1 imagem vertical lado a lado
     const projectsData = {
+      'social-media': {
+        tag: 'Identidade Visual',
+        title: 'Direção de Arte & Conteúdo',
+        cover: 'image/social-media.webp',
+        rows: [
+          { layout: 'grid-2', images: ['image/social-mockup.webp', 'image/social-slide-2.webp'] },
+          { layout: 'grid-3', images: ['image/social-slide-3.webp', 'image/social-slide-4.webp', 'image/social-slide-5.webp'] },
+          { layout: 'grid-3', images: ['image/social-slide-6.webp', 'image/social-slide-7.webp', 'image/social-slide-8.webp'] }
+        ]
+      },
+
       'ac-solar': {
         tag: 'Identidade Visual',
         title: 'AC Solar — Branding',
@@ -1790,23 +1802,29 @@
         ]
       },
 
-      'social-media': {
+      'logotipos': {
         tag: 'Identidade Visual',
-        title: 'Direção de Arte & Conteúdo',
-        cover: 'image/social-media.webp',
+        title: 'Logotipos & Marcas',
+        cover: 'image/logo-espartano.webp',
         rows: [
-          { layout: 'full', images: ['image/social-media.webp'] }
-          // Acrescente novas linhas de galeria aqui depois
+          { layout: 'grid-2', images: ['image/logo-zestly.webp', 'image/logo-reforma.webp'] },
+          { layout: 'grid-2', images: ['image/logo-velho-moinho.webp', 'image/logo-nexa-wise.webp'] },
+          { layout: 'grid-2', images: ['image/logo-paralaxis.webp', 'image/logo-leaf-tea.webp'] },
+          { layout: 'grid-2', images: ['image/logo-espartano.webp', 'image/logo-lumos-ai.webp'] },
+          { layout: 'grid-2', images: ['image/logo-cinephile.webp', 'image/logo-moustache.webp'] },
+          { layout: 'grid-2', images: ['image/logo-alpha.webp', 'image/logo-folio-ac-solar.webp'] }
         ]
       },
 
       'ilustracao': {
         tag: 'Ilustração',
-        title: 'Ilustração Editorial',
+        title: 'João de Castelo Verde — Ilustração Editorial',
         cover: 'image/ilustracoes.webp',
         rows: [
-          { layout: 'full', images: ['image/ilustracoes.webp'] }
-          // Acrescente novas linhas de galeria aqui depois
+          { layout: 'full', images: ['image/castelo-verde-capa.webp'] },
+          { layout: 'grid-3', images: ['image/castelo-verde-urso.webp', 'image/castelo-verde-texugo.webp', 'image/castelo-verde-gato.webp'] },
+          { layout: 'full', images: ['image/castelo-verde-banner.webp'] },
+          { layout: 'grid-3', images: ['image/castelo-verde-coelho.webp', 'image/castelo-verde-lobo.webp', 'image/castelo-verde-albatroz.webp'] }
         ]
       }
     };
@@ -1987,7 +2005,6 @@
       behanceTopTitle.textContent = data.title;
       behanceTopTag.textContent = data.tag;
 
-      // Renderiza as linhas da galeria estilo Behance
       behanceGallery.innerHTML = data.rows.map(row => `
         <div class="behance-row behance-row--${row.layout}">
           ${row.images.map(src => `
@@ -2013,7 +2030,6 @@
         });
       });
 
-      // Referência aos outros projetos ainda não visualizados
       const unviewedIds = projectIds.filter(id => id !== projectId && !viewedProjects.has(id));
       const referenceIds = unviewedIds.length > 0
         ? unviewedIds
