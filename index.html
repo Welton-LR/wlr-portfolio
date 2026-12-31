@@ -649,18 +649,6 @@
       color: var(--white);
     }
 
-    .project-category {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.15);
-      backdrop-filter: blur(6px);
-      margin-bottom: 8px;
-    }
 
     .project-title {
       font-size: 1.25rem;
@@ -735,31 +723,35 @@
       background-color: var(--bg-charcoal);
       color: var(--white);
       border-radius: 26px;
-      padding: 36px;
-      aspect-ratio: 1 / 1;
-      position: relative;
       overflow: hidden;
+      position: relative;
+      display: block;
+    }
+
+    .brand-graphic-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .brand-graphic-missing {
+      aspect-ratio: 8 / 9;
+      padding: 36px;
       display: flex;
       flex-direction: column;
-      justify-content: flex-end;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+      color: rgba(234, 234, 236, 0.78);
     }
 
-    .brand-graphic-card svg {
-      position: absolute;
-      top: -18%;
-      right: -12%;
-      width: 92%;
-      height: auto;
-      opacity: 0.95;
-      pointer-events: none;
-    }
-
-    .brand-graphic-card h3 {
-      position: relative;
-      z-index: 2;
-      font-size: clamp(2rem, 3.6vw, 2.8rem);
-      font-weight: 600;
-      line-height: 1.08;
+    .brand-graphic-missing code {
+      font-size: 0.82rem;
+      color: var(--orange);
+      background: rgba(245, 101, 47, 0.14);
+      padding: 4px 12px;
+      border-radius: 999px;
     }
 
     .services-list {
@@ -1545,7 +1537,6 @@
                 <img src="image/social-media.webp" alt="Direção de Arte e Social Media" />
               </div>
               <div class="project-overlay">
-                <span class="project-category">Identidade Visual</span>
                 <h3 class="project-title">Direção de Arte &amp; Conteúdo</h3>
                 <p class="project-desc">
                   <span>Design estratégico &amp; posicionamento.</span>
@@ -1562,7 +1553,6 @@
                 <img src="image/ac-solar.webp" alt="AC Solar Identidade Visual" />
               </div>
               <div class="project-overlay">
-                <span class="project-category">Identidade Visual</span>
                 <h3 class="project-title">AC Solar — Branding</h3>
                 <p class="project-desc">
                   <span>Sistema visual e materiais gráficos.</span>
@@ -1579,10 +1569,8 @@
                 <img src="image/nexa.webp" alt="NexaWise Identidade Visual" />
               </div>
               <div class="project-overlay">
-                <span class="project-category">Branding &amp; IT</span>
                 <h3 class="project-title">NexaWise — Branding</h3>
                 <p class="project-desc">
-                  <span>Identidade visual e ecossistema tech.</span>
                   <span class="project-open-hint">Abrir →</span>
                 </p>
               </div>
@@ -1596,7 +1584,6 @@
                 <img src="image/logo-espartano.webp" alt="Logotipos e Marcas" />
               </div>
               <div class="project-overlay">
-                <span class="project-category">Identidade Visual</span>
                 <h3 class="project-title">Logotipos &amp; Marcas</h3>
                 <p class="project-desc">
                   <span>Seleção de 12 projetos de logotipo.</span>
@@ -1605,7 +1592,23 @@
               </div>
             </article>
 
-            <!-- PROJETO 5 -->
+            <!-- PROJETO 5: SOCIAL MEDIA & CRIATIVOS -->
+            <article class="project-card project-card--dark"
+                     data-category="identidade"
+                     data-project-id="social-criativos">
+              <div class="project-media">
+                <img src="image/social-forbes-1.webp" alt="Social Media e Criativos" />
+              </div>
+              <div class="project-overlay">
+                <h3 class="project-title">Social Media &amp; Criativos</h3>
+                <p class="project-desc">
+                  <span>Peças visuais, manipulação e design.</span>
+                  <span class="project-open-hint">Abrir →</span>
+                </p>
+              </div>
+            </article>
+
+            <!-- PROJETO 6 -->
             <article class="project-card project-card--orange"
                      data-category="ilustracao"
                      data-project-id="ilustracao">
@@ -1613,7 +1616,6 @@
                 <img src="image/ilustracoes.webp" alt="João de Castelo Verde - Ilustração Editorial" />
               </div>
               <div class="project-overlay">
-                <span class="project-category">Ilustração</span>
                 <h3 class="project-title">João de Castelo Verde</h3>
                 <p class="project-desc">
                   <span>Ilustração editorial e personagens.</span>
@@ -1641,10 +1643,11 @@
     <div class="container">
       <div class="services-grid">
         <div class="brand-graphic-card">
-          <svg viewBox="0 0 120 82" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M8 6C24 6 33 11 38 26L44 45C47 55 52 62 60 62C67 62 71 56 69 47C66 36 59 25 51 15C67 16 77 24 81 40L83 49C86 58 91 62 98 62C105 62 109 55 106 43C103 31 94 20 82 11C97 14 114 27 118 46C122 65 111 79 94 79C85 79 78 75 74 69C69 75 62 79 52 79C35 79 25 67 17 50L1 14C0 10 3 6 8 6Z" fill="#FFFFFF"/>
-          </svg>
-          <h3>Branding<br />&amp; IT</h3>
+          <img
+            src="image/branding-it.webp"
+            alt="Branding & IT — Welton Rodrigues"
+            onerror="this.outerHTML='<div class=\'brand-graphic-missing\'><strong>Card Branding &amp; IT</strong><span>Adicione sua imagem na pasta com o caminho:</span><code>image/branding-it.webp</code></div>'"
+          />
         </div>
 
         <div class="services-list">
@@ -1813,6 +1816,17 @@
           { layout: 'grid-2', images: ['image/logo-espartano.webp', 'image/logo-lumos-ai.webp'] },
           { layout: 'grid-2', images: ['image/logo-cinephile.webp', 'image/logo-moustache.webp'] },
           { layout: 'grid-2', images: ['image/logo-alpha.webp', 'image/logo-folio-ac-solar.webp'] }
+        ]
+      },
+
+      'social-criativos': {
+        tag: 'Identidade Visual',
+        title: 'Social Media & Criativos',
+        cover: 'image/social-forbes-1.webp',
+        rows: [
+          { layout: 'grid-2', images: ['image/social-forbes-1.webp', 'image/social-forbes-beconfident.webp'] },
+          { layout: 'grid-2', images: ['image/social-ovelha.webp', 'image/social-quadrangular.webp'] },
+          { layout: 'grid-2', images: ['image/social-american-gothic.webp', 'image/social-liquidez.webp'] }
         ]
       },
 
