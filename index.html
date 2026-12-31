@@ -43,7 +43,7 @@
       line-height: 1.5;
     }
 
-    /* Textura granulada sutil (inspirada nas páginas 1, 3 e 7) */
+    /* Textura granulada sutil */
     .noise-overlay {
       position: fixed;
       inset: 0;
@@ -64,10 +64,11 @@
     header {
       position: sticky;
       top: 0;
-      z-index: 100;
-      padding: 22px 0;
-      background: rgba(2, 2, 2, 0.72);
+      z-index: 120;
+      padding: 20px 0;
+      background: rgba(2, 2, 2, 0.78);
       backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid rgba(234, 234, 236, 0.06);
     }
 
@@ -76,6 +77,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 20px;
+      position: relative;
     }
 
     .logo-link {
@@ -84,6 +86,7 @@
       gap: 12px;
       text-decoration: none;
       color: var(--white);
+      z-index: 130;
     }
 
     .logo-svg {
@@ -113,6 +116,7 @@
       border-radius: 999px;
       border: 1.5px solid rgba(255, 255, 255, 0.75);
       transition: all 0.25s ease;
+      text-align: center;
     }
 
     .nav-pill:hover {
@@ -142,10 +146,59 @@
       color: var(--white);
     }
 
-    /* ==================== HERO SECTION (Página 7) ==================== */
+    /* Botão Hambúrguer (oculto no desktop) */
+    .menu-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(234, 234, 236, 0.22);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--white);
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 5px;
+      z-index: 130;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .menu-toggle:hover {
+      border-color: var(--orange);
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 20px;
+      height: 2px;
+      background-color: var(--white);
+      border-radius: 2px;
+      transition: transform 0.28s ease, opacity 0.2s ease;
+    }
+
+    .menu-toggle.active {
+      border-color: var(--orange);
+      background: rgba(245, 101, 47, 0.14);
+    }
+
+    .menu-toggle.active span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .menu-toggle.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .menu-toggle.active span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* ==================== HERO SECTION ==================== */
     .hero {
       position: relative;
       min-height: calc(100vh - 86px);
+      min-height: calc(100svh - 86px);
       display: flex;
       align-items: center;
       padding: 80px 0 100px;
@@ -243,11 +296,11 @@
 
     .scroll-hint {
       position: absolute;
-      bottom: 28px;
+      bottom: 24px;
       left: 50%;
       transform: translateX(-50%);
       color: rgba(234, 234, 236, 0.55);
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       text-decoration: none;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -259,7 +312,7 @@
 
     .scroll-line {
       width: 2px;
-      height: 24px;
+      height: 22px;
       background: linear-gradient(to bottom, var(--orange), transparent);
     }
 
@@ -303,7 +356,6 @@
       position: relative;
     }
 
-    /* Faixa superior com o degradê da marca */
     .about-card::before {
       content: "";
       position: absolute;
@@ -488,7 +540,7 @@
       color: var(--orange);
     }
 
-    /* ==================== PORTFÓLIO / PROJETOS (Página 8) ==================== */
+    /* ==================== PORTFÓLIO / PROJETOS ==================== */
     .portfolio-section {
       background-color: var(--white);
       color: var(--bg-black);
@@ -514,13 +566,6 @@
       background-clip: text;
     }
 
-    .portfolio-sub {
-      color: #555;
-      font-size: 1rem;
-      margin-top: 6px;
-    }
-
-    /* Filtros de categoria */
     .filter-tabs {
       display: flex;
       gap: 10px;
@@ -559,7 +604,6 @@
       border-color: var(--blue-vivid);
     }
 
-    /* Carrossel estilo Página 8 */
     .carousel-wrapper {
       position: relative;
       display: flex;
@@ -579,6 +623,7 @@
       justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
+      z-index: 5;
       transition: all 0.2s ease;
     }
 
@@ -598,7 +643,7 @@
       grid-auto-flow: column;
       grid-auto-columns: calc((100% - 48px) / 3);
       gap: 24px;
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .project-card {
@@ -654,21 +699,8 @@
       position: relative;
       z-index: 2;
       padding: 24px;
-      background: linear-gradient(to top, rgba(2, 2, 2, 0.88) 0%, rgba(2, 2, 2, 0.35) 65%, transparent 100%);
+      background: linear-gradient(to top, rgba(2, 2, 2, 0.9) 0%, rgba(2, 2, 2, 0.38) 65%, transparent 100%);
       color: var(--white);
-    }
-
-    .project-category {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.15);
-      backdrop-filter: blur(6px);
-      margin-bottom: 8px;
     }
 
     .project-title {
@@ -679,11 +711,31 @@
 
     .project-desc {
       font-size: 0.88rem;
-      color: rgba(234, 234, 236, 0.8);
+      color: rgba(234, 234, 236, 0.82);
       margin-top: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
 
-    /* Dots do carrossel (Página 8) */
+    .project-open-hint {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--orange);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+      opacity: 0;
+      transform: translateX(-6px);
+      transition: all 0.25s ease;
+    }
+
+    .project-card:hover .project-open-hint {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
     .carousel-dots {
       display: flex;
       justify-content: center;
@@ -706,7 +758,7 @@
       transform: scale(1.18);
     }
 
-    /* ==================== SERVIÇOS / BRANDING & IT (Página 6) ==================== */
+    /* ==================== SERVIÇOS / BRANDING & IT ==================== */
     .services-section {
       background-color: var(--gray-light);
       color: var(--bg-black);
@@ -720,36 +772,39 @@
       align-items: center;
     }
 
-    /* Cartão gráfico inspirado na Página 6 */
     .brand-graphic-card {
       background-color: var(--bg-charcoal);
       color: var(--white);
       border-radius: 26px;
-      padding: 36px;
-      aspect-ratio: 1 / 1;
-      position: relative;
       overflow: hidden;
+      position: relative;
+      display: block;
+    }
+
+    .brand-graphic-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .brand-graphic-missing {
+      aspect-ratio: 8 / 9;
+      padding: 36px;
       display: flex;
       flex-direction: column;
-      justify-content: flex-end;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+      color: rgba(234, 234, 236, 0.78);
     }
 
-    .brand-graphic-card svg {
-      position: absolute;
-      top: -18%;
-      right: -12%;
-      width: 92%;
-      height: auto;
-      opacity: 0.95;
-      pointer-events: none;
-    }
-
-    .brand-graphic-card h3 {
-      position: relative;
-      z-index: 2;
-      font-size: clamp(2rem, 3.6vw, 2.8rem);
-      font-weight: 600;
-      line-height: 1.08;
+    .brand-graphic-missing code {
+      font-size: 0.82rem;
+      color: var(--orange);
+      background: rgba(245, 101, 47, 0.14);
+      padding: 4px 12px;
+      border-radius: 999px;
     }
 
     .services-list {
@@ -825,77 +880,95 @@
     .contact-info p {
       color: rgba(234, 234, 236, 0.78);
       font-size: 1rem;
-      margin-bottom: 28px;
+      line-height: 1.65;
     }
 
-    .social-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .social-pill {
-      text-decoration: none;
-      color: var(--white);
-      border: 1.5px solid rgba(234, 234, 236, 0.35);
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 0.9rem;
-      font-weight: 500;
-      transition: all 0.25s ease;
-    }
-
-    .social-pill:hover {
-      border-color: var(--orange);
-      background-color: var(--orange);
-    }
-
-    .contact-form {
+    .contact-channels {
       display: grid;
       gap: 14px;
     }
 
-    .contact-form input,
-    .contact-form textarea {
-      width: 100%;
-      font-family: 'Figtree', sans-serif;
-      font-size: 0.96rem;
-      padding: 14px 18px;
-      border-radius: 14px;
-      border: 1px solid rgba(234, 234, 236, 0.16);
-      background-color: rgba(2, 2, 2, 0.65);
+    .channel-card {
+      text-decoration: none;
       color: var(--white);
-      outline: none;
-      transition: border-color 0.2s ease;
+      background: rgba(2, 2, 2, 0.62);
+      border: 1px solid rgba(234, 234, 236, 0.14);
+      border-radius: 18px;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
     }
 
-    .contact-form input:focus,
-    .contact-form textarea:focus {
+    .channel-card:hover {
+      transform: translateX(6px);
+      border-color: var(--orange);
+      background: rgba(2, 2, 2, 0.88);
+    }
+
+    .channel-card--blue:hover {
       border-color: var(--blue-vivid);
     }
 
-    .contact-form button {
-      font-family: 'Figtree', sans-serif;
-      font-size: 1rem;
-      font-weight: 700;
-      padding: 15px 28px;
-      border: none;
-      border-radius: 999px;
-      background: var(--gradient-brand);
+    .channel-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .channel-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
       color: var(--white);
-      cursor: pointer;
-      transition: opacity 0.25s ease, transform 0.2s ease;
     }
 
-    .contact-form button:hover {
-      opacity: 0.92;
-      transform: translateY(-2px);
+    .channel-card:hover .channel-icon {
+      background: var(--orange);
+      border-color: var(--orange);
     }
 
-    .form-feedback {
-      font-size: 0.9rem;
-      color: #6ee7b7;
-      display: none;
+    .channel-card--blue:hover .channel-icon {
+      background: var(--blue-vivid);
+      border-color: var(--blue-vivid);
+    }
+
+    .channel-text {
+      min-width: 0;
+    }
+
+    .channel-text strong {
+      display: block;
+      font-size: 1.04rem;
+      font-weight: 700;
+    }
+
+    .channel-text span {
+      display: block;
+      font-size: 0.86rem;
+      color: rgba(234, 234, 236, 0.65);
+      overflow-wrap: anywhere;
+    }
+
+    .channel-arrow {
+      font-size: 1.15rem;
+      color: rgba(234, 234, 236, 0.55);
+      flex-shrink: 0;
+      transition: transform 0.25s ease, color 0.25s ease;
+    }
+
+    .channel-card:hover .channel-arrow {
+      transform: translateX(4px);
+      color: var(--white);
     }
 
     footer {
@@ -919,85 +992,401 @@
       font-weight: 600;
     }
 
-    /* ==================== MODAL DE VISUALIZAÇÃO DO PROJETO ==================== */
-    .modal-backdrop {
+    /* ==================== GALERIA ESTILO BEHANCE ==================== */
+    .behance-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 2, 2, 0.85);
-      backdrop-filter: blur(8px);
+      background: rgba(2, 2, 2, 0.94);
+      backdrop-filter: blur(10px);
+      z-index: 600;
+      display: none;
+      overflow-y: auto;
+      padding: 0 16px 64px;
+    }
+
+    .behance-backdrop.open {
+      display: block;
+    }
+
+    .behance-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 14px 22px;
+      background: rgba(18, 18, 18, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(234, 234, 236, 0.1);
+      border-radius: 0 0 18px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .behance-topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .behance-author-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--bg-black);
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .behance-author-avatar svg {
+      width: 20px;
+      height: auto;
+    }
+
+    .behance-topbar-titles {
+      min-width: 0;
+    }
+
+    .behance-topbar-titles h4 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--white);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .behance-topbar-titles span {
+      font-size: 0.8rem;
+      color: rgba(234, 234, 236, 0.62);
+    }
+
+    .behance-topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .behance-category-pill {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(61, 82, 244, 0.22);
+      border: 1px solid var(--blue-vivid);
+      color: var(--white);
+    }
+
+    .behance-close-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(234, 234, 236, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--white);
+      font-size: 1.3rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .behance-close-btn:hover {
+      background: var(--orange);
+      border-color: var(--orange);
+    }
+
+    .behance-canvas {
+      max-width: 1020px;
+      margin: 24px auto 0;
+      background: #0d0d0d;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(234, 234, 236, 0.08);
+      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.7);
+    }
+
+    .behance-gallery {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: #0d0d0d;
+    }
+
+    .behance-row {
+      display: grid;
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .behance-row--full {
+      grid-template-columns: 1fr;
+    }
+
+    .behance-row--grid-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .behance-row--grid-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .behance-row--asymmetric {
+      grid-template-columns: 1.72fr 1fr;
+    }
+
+    .behance-tile {
+      position: relative;
+      overflow: hidden;
+      border-radius: 10px;
+      background: #141414;
+      cursor: zoom-in;
+    }
+
+    .behance-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
+    }
+
+    .behance-row--full .behance-tile img {
+      height: auto;
+      object-fit: initial;
+    }
+
+    .behance-tile:hover img {
+      transform: scale(1.02);
+      filter: brightness(1.04);
+    }
+
+    .behance-zoom-badge {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(2, 2, 2, 0.72);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: all 0.25s ease;
+      pointer-events: none;
+    }
+
+    .behance-tile:hover .behance-zoom-badge {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .behance-missing-slot {
+      padding: 40px 20px;
+      min-height: 160px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px dashed rgba(234, 234, 236, 0.18);
+      border-radius: 10px;
+      text-align: center;
+      color: rgba(234, 234, 236, 0.65);
+      font-size: 0.88rem;
+      cursor: default;
+    }
+
+    .behance-missing-slot code {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(245, 101, 47, 0.14);
+      color: var(--orange);
+      font-size: 0.78rem;
+    }
+
+    .behance-footer {
+      padding: 44px 36px 48px;
+      background: #141414;
+      border-top: 1px solid rgba(234, 234, 236, 0.08);
+    }
+
+    .behance-footer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .behance-footer-head h3 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .behance-footer-head h3::before {
+      content: "";
+      width: 5px;
+      height: 22px;
+      background: var(--orange);
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .behance-footer-head span {
+      font-size: 0.85rem;
+      color: rgba(234, 234, 236, 0.58);
+    }
+
+    .behance-other-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 18px;
+    }
+
+    .behance-other-card {
+      background: #1c1c1c;
+      border: 1px solid rgba(234, 234, 236, 0.1);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      text-align: left;
+      color: var(--white);
+      font-family: 'Figtree', sans-serif;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .behance-other-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--orange);
+    }
+
+    .behance-other-thumb {
+      aspect-ratio: 16 / 10;
+      width: 100%;
+      overflow: hidden;
+      background: #0a0a0a;
+    }
+
+    .behance-other-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .behance-other-card:hover .behance-other-thumb img {
+      transform: scale(1.06);
+    }
+
+    .behance-other-info {
+      padding: 14px 16px;
+    }
+
+    .behance-other-info small {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--orange);
+      margin-bottom: 4px;
+    }
+
+    .behance-other-info strong {
+      display: block;
+      font-size: 0.98rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    /* ==================== LIGHTBOX DE ZOOM NA IMAGEM ==================== */
+    .lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.94);
+      z-index: 800;
       display: none;
       align-items: center;
       justify-content: center;
       padding: 24px;
-      z-index: 500;
     }
 
-    .modal-backdrop.open {
+    .lightbox-backdrop.open {
       display: flex;
     }
 
-    .modal-card {
-      background: var(--bg-charcoal);
-      color: var(--white);
-      border-radius: 24px;
-      max-width: 680px;
-      width: 100%;
-      overflow: hidden;
-      border: 1px solid rgba(234, 234, 236, 0.15);
-      position: relative;
+    .lightbox-img {
+      max-width: 92vw;
+      max-height: 88vh;
+      border-radius: 12px;
+      object-fit: contain;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.85);
     }
 
-    .modal-close {
-      position: absolute;
-      top: 16px;
-      right: 16px;
-      width: 38px;
-      height: 38px;
+    .lightbox-btn {
+      position: fixed;
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
-      border: none;
-      background: rgba(2, 2, 2, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(20, 20, 20, 0.8);
       color: var(--white);
-      font-size: 1.25rem;
+      font-size: 1.35rem;
       cursor: pointer;
-      z-index: 3;
-    }
-
-    .modal-media {
-      height: 320px;
-      background: var(--bg-black);
       display: flex;
       align-items: center;
       justify-content: center;
+      transition: background 0.2s ease, border-color 0.2s ease;
     }
 
-    .modal-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+    .lightbox-btn:hover {
+      background: var(--orange);
+      border-color: var(--orange);
     }
 
-    .modal-body {
-      padding: 28px 32px;
-    }
-
-    .modal-body span {
-      color: var(--orange);
-      font-size: 0.82rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-    }
-
-    .modal-body h3 {
-      font-size: 1.6rem;
-      margin: 8px 0 10px;
-    }
-
-    .modal-body p {
-      color: rgba(234, 234, 236, 0.8);
-    }
+    .lightbox-close { top: 20px; right: 20px; }
+    .lightbox-prev { left: 20px; top: 50%; transform: translateY(-50%); }
+    .lightbox-next { right: 20px; top: 50%; transform: translateY(-50%); }
 
     /* ==================== RESPONSIVIDADE ==================== */
+    @media (hover: none) {
+      .project-open-hint {
+        opacity: 1;
+        transform: translateX(0);
+      }
+
+      .behance-zoom-badge {
+        opacity: 0.9;
+        transform: translateY(0);
+      }
+    }
+
     @media (max-width: 980px) {
       .carousel-track {
         grid-auto-columns: calc((100% - 24px) / 2);
@@ -1013,31 +1402,68 @@
       }
     }
 
-    @media (max-width: 760px) {
-      .about-card {
-        grid-template-columns: 1fr;
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 18px;
       }
 
-      .about-photo-col {
-        min-height: 290px;
-        max-height: 340px;
+      /* Header compacto + Menu Hambúrguer Mobile */
+      header {
+        padding: 14px 0;
       }
 
-      .about-info-col {
-        padding: 28px 24px;
+      .logo-svg {
+        width: 38px;
       }
-    }
 
-    @media (max-width: 720px) {
-      .nav-wrapper {
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .nav-pills {
+        position: fixed;
+        top: 72px;
+        left: 16px;
+        right: 16px;
+        background: rgba(14, 14, 16, 0.97);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border: 1px solid rgba(234, 234, 236, 0.14);
+        border-radius: 22px;
+        padding: 18px;
         flex-direction: column;
-        align-items: flex-start;
+        align-items: stretch;
+        gap: 10px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px) scale(0.98);
+        transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+        z-index: 115;
+      }
+
+      .nav-pills.open {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0) scale(1);
+      }
+
+      .nav-pill {
+        width: 100%;
+        padding: 12px 18px;
+        font-size: 0.98rem;
+      }
+
+      /* Hero Mobile */
+      .hero {
+        min-height: calc(100svh - 72px);
+        padding: 44px 0 88px;
       }
 
       .hero-content {
         flex-direction: column;
         text-align: center;
-        gap: 22px;
+        gap: 20px;
       }
 
       .hero-left {
@@ -1049,21 +1475,210 @@
       }
 
       .hero-divider {
-        width: 120px;
+        width: 110px;
         height: 5px;
       }
 
-      .carousel-track {
-        grid-auto-columns: 100%;
+      .hero-subtitle-bar {
+        margin-top: 32px;
+        gap: 10px 14px;
+      }
+
+      .hero-tag {
+        font-size: 0.88rem;
+      }
+
+      /* Sobre mim Mobile */
+      .about-section {
+        padding: 64px 0;
+      }
+
+      .section-header-dark {
+        margin-bottom: 24px;
+      }
+
+      .about-card {
+        grid-template-columns: 1fr;
+        border-radius: 22px;
+      }
+
+      .about-photo-col {
+        min-height: 270px;
+        max-height: 330px;
+      }
+
+      .about-watermark {
+        width: 30px;
+        top: 16px;
+        left: 16px;
+      }
+
+      .about-info-col {
+        padding: 24px 20px 28px;
+      }
+
+      /* Portfólio & Carrossel Mobile */
+      .portfolio-section {
+        padding: 68px 0;
+      }
+
+      .portfolio-top {
+        gap: 16px;
+        margin-bottom: 26px;
+      }
+
+      .filter-tabs {
+        width: 100%;
+        gap: 8px;
+      }
+
+      .filter-btn {
+        font-size: 0.84rem;
+        padding: 8px 15px;
+      }
+
+      .carousel-wrapper {
+        gap: 0;
       }
 
       .carousel-arrow {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
         width: 38px;
         height: 38px;
+        background: rgba(255, 255, 255, 0.92);
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+      }
+
+      #prevBtn { left: 10px; }
+      #nextBtn { right: 10px; }
+
+      .carousel-track {
+        grid-auto-columns: 100%;
+        gap: 16px;
+      }
+
+      .project-open-hint {
+        opacity: 1;
+        transform: translateX(0);
+      }
+
+      .carousel-dots {
+        margin-top: 24px;
+        gap: 10px;
+      }
+
+      /* Serviços Mobile */
+      .services-section {
+        padding: 64px 0;
+      }
+
+      .services-grid {
+        gap: 24px;
+      }
+
+      .service-item {
+        padding: 20px;
+      }
+
+      /* Contato & Footer Mobile */
+      .contact-section {
+        padding: 68px 0 40px;
       }
 
       .contact-box {
-        padding: 32px 24px;
+        padding: 28px 20px;
+        gap: 26px;
+        border-radius: 22px;
+      }
+
+      .channel-card {
+        padding: 15px 16px;
+      }
+
+      .channel-icon {
+        width: 40px;
+        height: 40px;
+      }
+
+      footer {
+        margin-top: 40px;
+        padding-top: 22px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        font-size: 0.84rem;
+      }
+
+      /* Behance Modal Mobile */
+      .behance-backdrop {
+        padding: 0 10px 44px;
+      }
+
+      .behance-topbar {
+        padding: 12px 14px;
+        gap: 10px;
+      }
+
+      .behance-category-pill {
+        display: none;
+      }
+
+      .behance-canvas {
+        margin-top: 14px;
+        border-radius: 16px;
+      }
+
+      .behance-gallery {
+        padding: 8px;
+        gap: 8px;
+      }
+
+      .behance-row {
+        gap: 8px;
+      }
+
+      .behance-row--grid-2,
+      .behance-row--grid-3,
+      .behance-row--asymmetric {
+        grid-template-columns: 1fr;
+      }
+
+      .behance-zoom-badge {
+        opacity: 0.9;
+        transform: translateY(0);
+      }
+
+      .behance-footer {
+        padding: 26px 16px 30px;
+      }
+
+      /* Lightbox Mobile */
+      .lightbox-backdrop {
+        padding: 14px;
+      }
+
+      .lightbox-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 1.2rem;
+      }
+
+      .lightbox-close { top: 14px; right: 14px; }
+      .lightbox-prev { left: 10px; }
+      .lightbox-next { right: 10px; }
+    }
+
+    @media (max-width: 480px) {
+      .about-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .btn-contact-black,
+      .btn-portfolio-outline {
+        width: 100%;
       }
     }
   </style>
@@ -1071,17 +1686,22 @@
 <body>
   <div class="noise-overlay" aria-hidden="true"></div>
 
-  <!-- ==================== CABEÇALHO (Página 7) ==================== -->
+  <!-- ==================== CABEÇALHO ==================== -->
   <header>
     <div class="container nav-wrapper">
       <a href="#inicio" class="logo-link" aria-label="Welton Rodrigues - Início">
-        <!-- Logo Oficial 'W' em SVG -->
         <svg class="logo-svg" viewBox="0 0 120 82" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M8 6C24 6 33 11 38 26L44 45C47 55 52 62 60 62C67 62 71 56 69 47C66 36 59 25 51 15C67 16 77 24 81 40L83 49C86 58 91 62 98 62C105 62 109 55 106 43C103 31 94 20 82 11C97 14 114 27 118 46C122 65 111 79 94 79C85 79 78 75 74 69C69 75 62 79 52 79C35 79 25 67 17 50L1 14C0 10 3 6 8 6Z" fill="currentColor"/>
         </svg>
       </a>
 
-      <nav class="nav-pills" aria-label="Navegação principal">
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mainNav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav-pills" id="mainNav" aria-label="Navegação principal">
         <a href="#sobre" class="nav-pill">Sobre mim</a>
         <a href="#portfolio" class="nav-pill" data-nav-filter="identidade">Identidade Visual</a>
         <a href="#portfolio" class="nav-pill nav-pill--orange" data-nav-filter="ilustracao">Ilustração</a>
@@ -1090,7 +1710,7 @@
     </div>
   </header>
 
-  <!-- ==================== HERO SECTION (Página 7) ==================== -->
+  <!-- ==================== HERO SECTION ==================== -->
   <section id="inicio" class="hero">
     <div class="container">
       <div class="hero-content">
@@ -1133,7 +1753,6 @@
       </div>
 
       <article class="about-card">
-        <!-- Lado esquerdo: Foto com marca d'água -->
         <div class="about-photo-col">
           <svg class="about-watermark" viewBox="0 0 120 82" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M8 6C24 6 33 11 38 26L44 45C47 55 52 62 60 62C67 62 71 56 69 47C66 36 59 25 51 15C67 16 77 24 81 40L83 49C86 58 91 62 98 62C105 62 109 55 106 43C103 31 94 20 82 11C97 14 114 27 118 46C122 65 111 79 94 79C85 79 78 75 74 69C69 75 62 79 52 79C35 79 25 67 17 50L1 14C0 10 3 6 8 6Z" fill="#FFFFFF"/>
@@ -1141,7 +1760,6 @@
           <img src="image/welton.webp" alt="Welton Rodrigues" />
         </div>
 
-        <!-- Lado direito: Informações do perfil -->
         <div class="about-info-col">
           <div class="about-top-badge">
             <span class="about-badge-dot">
@@ -1185,7 +1803,7 @@
     </div>
   </section>
 
-  <!-- ==================== PORTFÓLIO / CARROSSEL (Página 8) ==================== -->
+  <!-- ==================== PORTFÓLIO / CARROSSEL ==================== -->
   <section id="portfolio" class="portfolio-section">
     <div class="container">
       <div class="portfolio-top">
@@ -1200,77 +1818,109 @@
         </div>
       </div>
 
-      <div class="carousel-wrapper">
+      <div class="carousel-wrapper" id="carouselWrapper">
         <button class="carousel-arrow" id="prevBtn" aria-label="Projeto anterior">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="15 18 9 12 15 6"></polyline>
           </svg>
         </button>
 
-        <div class="carousel-viewport">
+        <div class="carousel-viewport" id="carouselViewport">
           <div class="carousel-track" id="carouselTrack">
 
             <!-- PROJETO 1 -->
             <article class="project-card project-card--dark"
                      data-category="identidade"
-                     data-title="Direção de Arte & Social Media"
-                     data-tag="Identidade Visual"
-                     data-desc="O design não se resume apenas a elementos gráficos bonitos — estratégia visual aplicada a conteúdo editorial.">
+                     data-project-id="social-media">
               <div class="project-media">
                 <img src="image/social-media.webp" alt="Direção de Arte e Social Media" />
               </div>
               <div class="project-overlay">
-                <span class="project-category">Identidade Visual</span>
                 <h3 class="project-title">Direção de Arte &amp; Conteúdo</h3>
-                <p class="project-desc">Design estratégico &amp; posicionamento.</p>
+                <p class="project-desc">
+                  <span>Design estratégico &amp; posicionamento.</span>
+                  <span class="project-open-hint">Abrir →</span>
+                </p>
               </div>
             </article>
 
             <!-- PROJETO 2 -->
             <article class="project-card project-card--blue"
                      data-category="identidade"
-                     data-title="AC Solar — Identidade & Papelaria"
-                     data-tag="Identidade Visual"
-                     data-desc="Construção de marca corporativa, sistema de crachás, papelaria e aplicações em azul institucional.">
+                     data-project-id="ac-solar">
               <div class="project-media">
                 <img src="image/ac-solar.webp" alt="AC Solar Identidade Visual" />
               </div>
               <div class="project-overlay">
-                <span class="project-category">Identidade Visual</span>
                 <h3 class="project-title">AC Solar — Branding</h3>
-                <p class="project-desc">Sistema visual e materiais gráficos.</p>
+                <p class="project-desc">
+                  <span>Sistema visual e materiais gráficos.</span>
+                  <span class="project-open-hint">Abrir →</span>
+                </p>
               </div>
             </article>
 
             <!-- PROJETO 3 -->
             <article class="project-card project-card--dark"
                      data-category="identidade"
-                     data-title="Interface Mobile & Ícone de App"
-                     data-tag="Branding & IT"
-                     data-desc="Desenvolvimento de ícone de aplicativo, identidade digital e experiência de interface mobile.">
+                     data-project-id="nexa">
               <div class="project-media">
-                <img src="image/nexa.webp" alt="UI Design e Ícone de App" />
+                <img src="image/nexa.webp" alt="NexaWise Identidade Visual" />
               </div>
               <div class="project-overlay">
-                <span class="project-category">Branding &amp; IT</span>
-                <h3 class="project-title">App Icon &amp; UI Mobile</h3>
-                <p class="project-desc">Produto digital e design system.</p>
+                <h3 class="project-title">NexaWise — Branding</h3>
+                <p class="project-desc">
+                  <span>Identidade visual e ecossistema tech.</span>
+                  <span class="project-open-hint">Abrir →</span>
+                </p>
               </div>
             </article>
 
-            <!-- PROJETO 4 -->
-            <article class="project-card project-card--orange"
-                     data-category="ilustracao"
-                     data-title="Ilustração Vetorial & Editorial"
-                     data-tag="Ilustração"
-                     data-desc="Série de ilustrações personalizadas criadas para campanhas digitais e identidade de marca.">
+            <!-- PROJETO 4: LOGOTIPOS -->
+            <article class="project-card project-card--dark"
+                     data-category="identidade"
+                     data-project-id="logotipos">
               <div class="project-media">
-                <img src="image/ilustracoes.webp" alt="Ilustração Vetorial" />
+                <img src="image/logo-espartano.webp" alt="Logotipos e Marcas" />
               </div>
               <div class="project-overlay">
-                <span class="project-category">Ilustração</span>
-                <h3 class="project-title">Ilustração Editorial</h3>
-                <p class="project-desc">Traço autoral e composição visual.</p>
+                <h3 class="project-title">Logotipos &amp; Marcas</h3>
+                <p class="project-desc">
+                  <span>Seleção de 12 projetos de logotipo.</span>
+                  <span class="project-open-hint">Abrir →</span>
+                </p>
+              </div>
+            </article>
+
+            <!-- PROJETO 5: SOCIAL MEDIA & CRIATIVOS -->
+            <article class="project-card project-card--dark"
+                     data-category="identidade"
+                     data-project-id="social-criativos">
+              <div class="project-media">
+                <img src="image/social-forbes-1.webp" alt="Social Media e Criativos" />
+              </div>
+              <div class="project-overlay">
+                <h3 class="project-title">Social Media &amp; Criativos</h3>
+                <p class="project-desc">
+                  <span>Peças visuais, manipulação e design.</span>
+                  <span class="project-open-hint">Abrir →</span>
+                </p>
+              </div>
+            </article>
+
+            <!-- PROJETO 6 -->
+            <article class="project-card project-card--orange"
+                     data-category="ilustracao"
+                     data-project-id="ilustracao">
+              <div class="project-media">
+                <img src="image/ilustracoes.webp" alt="João de Castelo Verde - Ilustração Editorial" />
+              </div>
+              <div class="project-overlay">
+                <h3 class="project-title">João de Castelo Verde</h3>
+                <p class="project-desc">
+                  <span>Ilustração editorial e personagens.</span>
+                  <span class="project-open-hint">Abrir →</span>
+                </p>
               </div>
             </article>
 
@@ -1288,15 +1938,16 @@
     </div>
   </section>
 
-  <!-- ==================== PILARES BRANDING & IT (Página 6) ==================== -->
+  <!-- ==================== PILARES BRANDING & IT ==================== -->
   <section class="services-section">
     <div class="container">
       <div class="services-grid">
         <div class="brand-graphic-card">
-          <svg viewBox="0 0 120 82" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M8 6C24 6 33 11 38 26L44 45C47 55 52 62 60 62C67 62 71 56 69 47C66 36 59 25 51 15C67 16 77 24 81 40L83 49C86 58 91 62 98 62C105 62 109 55 106 43C103 31 94 20 82 11C97 14 114 27 118 46C122 65 111 79 94 79C85 79 78 75 74 69C69 75 62 79 52 79C35 79 25 67 17 50L1 14C0 10 3 6 8 6Z" fill="#FFFFFF"/>
-          </svg>
-          <h3>Branding<br />&amp; IT</h3>
+          <img
+            src="image/branding-it.webp"
+            alt="Branding & IT — Welton Rodrigues"
+            onerror="this.outerHTML='<div class=\'brand-graphic-missing\'><strong>Card Branding &amp; IT</strong><span>Adicione sua imagem na pasta com o caminho:</span><code>image/branding-it.webp</code></div>'"
+          />
         </div>
 
         <div class="services-list">
@@ -1332,24 +1983,59 @@
         <div class="contact-info">
           <h2>Vamos construir algo <span>incrível</span> juntos?</h2>
           <p>
-            Precisa de uma nova identidade visual, ilustração ou desenvolvimento web para o seu projeto? Envie uma mensagem ou conecte-se pelas redes.
+            Precisa de uma nova identidade visual, ilustração ou desenvolvimento web para o seu projeto? Fale comigo diretamente pelos canais abaixo.
           </p>
-
-          <div class="social-links">
-            <a href="https://wa.me/5500000000000" target="_blank" rel="noopener" class="social-pill">WhatsApp</a>
-            <a href="https://instagram.com/" target="_blank" rel="noopener" class="social-pill">Instagram</a>
-            <a href="https://behance.net/" target="_blank" rel="noopener" class="social-pill">Behance</a>
-            <a href="https://linkedin.com/" target="_blank" rel="noopener" class="social-pill">LinkedIn</a>
-          </div>
         </div>
 
-        <form class="contact-form" id="contactForm">
-          <input type="text" placeholder="Seu nome" required />
-          <input type="email" placeholder="Seu melhor e-mail" required />
-          <textarea rows="4" placeholder="Conte um pouco sobre o seu projeto..." required></textarea>
-          <button type="submit">Enviar mensagem</button>
-          <p class="form-feedback" id="formFeedback">Mensagem preparada! Integre este formulário ao seu e-mail ou WhatsApp.</p>
-        </form>
+        <div class="contact-channels">
+          <!-- WhatsApp -->
+          <a href="https://wa.me/5561992663707" target="_blank" rel="noopener" class="channel-card">
+            <div class="channel-left">
+              <span class="channel-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                </svg>
+              </span>
+              <div class="channel-text">
+                <strong>WhatsApp</strong>
+                <span>(61) 99266-3707</span>
+              </div>
+            </div>
+            <span class="channel-arrow" aria-hidden="true">→</span>
+          </a>
+
+          <!-- Behance -->
+          <a href="https://www.behance.net/weltonrdesigner" target="_blank" rel="noopener" class="channel-card channel-card--blue">
+            <div class="channel-left">
+              <span class="channel-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M22 7h-7V5h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14H15.97c.13 3.211 3.483 3.312 4.588 2.029h3.168zm-7.686-4h4.965c-.105-1.547-1.136-2.219-2.477-2.219-1.466 0-2.277.768-2.488 2.219zm-9.574 6.988H0V5.021h6.953c5.476.081 5.58 5.444 2.72 6.906 3.461 1.26 3.577 8.061-3.207 8.061zM3 11h3.584c2.508 0 2.906-3-.312-3H3v3zm3.391 3H3v3.016h3.341c3.055 0 2.868-3.016.05-3.016z"/>
+                </svg>
+              </span>
+              <div class="channel-text">
+                <strong>Behance</strong>
+                <span>behance.net/weltonrdesigner</span>
+              </div>
+            </div>
+            <span class="channel-arrow" aria-hidden="true">→</span>
+          </a>
+
+          <!-- LinkedIn -->
+          <a href="https://www.linkedin.com/in/welton-l-rodrigues-903b05222/" target="_blank" rel="noopener" class="channel-card">
+            <div class="channel-left">
+              <span class="channel-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                </svg>
+              </span>
+              <div class="channel-text">
+                <strong>LinkedIn</strong>
+                <span>Welton L. Rodrigues</span>
+              </div>
+            </div>
+            <span class="channel-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
       </div>
 
       <footer>
@@ -1364,24 +2050,167 @@
     </div>
   </section>
 
-  <!-- ==================== MODAL DE PROJETO ==================== -->
-  <div class="modal-backdrop" id="projectModal" aria-hidden="true">
-    <div class="modal-card" role="dialog" aria-modal="true">
-      <button class="modal-close" id="modalClose" aria-label="Fechar">×</button>
-      <div class="modal-media" id="modalMedia"></div>
-      <div class="modal-body">
-        <span id="modalTag">Categoria</span>
-        <h3 id="modalTitle">Título do Projeto</h3>
-        <p id="modalDesc">Descrição do projeto.</p>
+  <!-- ==================== GALERIA ESTILO BEHANCE ==================== -->
+  <div class="behance-backdrop" id="behanceModal" aria-hidden="true">
+    <div class="behance-topbar">
+      <div class="behance-topbar-left">
+        <div class="behance-author-avatar">
+          <svg viewBox="0 0 120 82" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 6C24 6 33 11 38 26L44 45C47 55 52 62 60 62C67 62 71 56 69 47C66 36 59 25 51 15C67 16 77 24 81 40L83 49C86 58 91 62 98 62C105 62 109 55 106 43C103 31 94 20 82 11C97 14 114 27 118 46C122 65 111 79 94 79C85 79 78 75 74 69C69 75 62 79 52 79C35 79 25 67 17 50L1 14C0 10 3 6 8 6Z" fill="#FFFFFF"/>
+          </svg>
+        </div>
+        <div class="behance-topbar-titles">
+          <h4 id="behanceTopTitle">Título do Projeto</h4>
+          <span>Welton Rodrigues</span>
+        </div>
+      </div>
+
+      <div class="behance-topbar-right">
+        <span class="behance-category-pill" id="behanceTopTag">Categoria</span>
+        <button class="behance-close-btn" id="behanceClose" aria-label="Fechar apresentação">×</button>
       </div>
     </div>
+
+    <div class="behance-canvas" role="dialog" aria-modal="true">
+      <div class="behance-gallery" id="behanceGallery"></div>
+
+      <div class="behance-footer">
+        <div class="behance-footer-head">
+          <h3 id="behanceOtherHeading">Outros projetos ainda não visualizados</h3>
+          <span id="behanceOtherSub">Clique para abrir a apresentação</span>
+        </div>
+        <div class="behance-other-grid" id="behanceOtherGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== LIGHTBOX DE ZOOM ==================== -->
+  <div class="lightbox-backdrop" id="lightbox" aria-hidden="true">
+    <button class="lightbox-btn lightbox-close" id="lightboxClose" aria-label="Fechar zoom">×</button>
+    <button class="lightbox-btn lightbox-prev" id="lightboxPrev" aria-label="Imagem anterior">‹</button>
+    <img class="lightbox-img" id="lightboxImg" src="" alt="Visualização ampliada" />
+    <button class="lightbox-btn lightbox-next" id="lightboxNext" aria-label="Próxima imagem">›</button>
   </div>
 
   <script>
     // Atualiza ano no rodapé
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // ==================== LÓGICA DO CARROSSEL & FILTROS ====================
+    // ==================== MENU HAMBÚRGUER MOBILE ====================
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+
+    function closeMobileMenu() {
+      mainNav.classList.remove('open');
+      menuToggle.classList.remove('active');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    }
+
+    menuToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = mainNav.classList.toggle('open');
+      menuToggle.classList.toggle('active', isOpen);
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    mainNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', closeMobileMenu);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (mainNav.classList.contains('open') && !mainNav.contains(e.target) && !menuToggle.contains(e.target)) {
+        closeMobileMenu();
+      }
+    });
+
+    // ==================== CONFIGURAÇÃO DAS GALERIAS POR PROJETO ====================
+    const projectsData = {
+      'social-media': {
+        tag: 'Identidade Visual',
+        title: 'Direção de Arte & Conteúdo',
+        cover: 'image/social-media.webp',
+        rows: [
+          { layout: 'grid-2', images: ['image/social-mockup.webp', 'image/social-slide-2.webp'] },
+          { layout: 'grid-3', images: ['image/social-slide-3.webp', 'image/social-slide-4.webp', 'image/social-slide-5.webp'] },
+          { layout: 'grid-3', images: ['image/social-slide-6.webp', 'image/social-slide-7.webp', 'image/social-slide-8.webp'] }
+        ]
+      },
+
+      'ac-solar': {
+        tag: 'Identidade Visual',
+        title: 'AC Solar — Branding',
+        cover: 'image/ac-solar.webp',
+        rows: [
+          { layout: 'full', images: ['image/logo-ac-solar.webp'] },
+          { layout: 'full', images: ['image/variacoes-ac-solar.webp'] },
+          { layout: 'grid-2', images: ['image/ac-solar-mockup.webp', 'image/material-ac-solar.webp'] },
+          { layout: 'grid-2', images: ['image/post-1-ac-solar.webp', 'image/ac-solar.webp'] },
+          { layout: 'full', images: ['image/posts-ac-solar.webp'] }
+        ]
+      },
+
+      'nexa': {
+        tag: 'Branding & IT',
+        title: 'NexaWise — Branding',
+        cover: 'image/nexa.webp',
+        rows: [
+          { layout: 'full', images: ['image/nexa-apresentacao.webp'] },
+          { layout: 'full', images: ['image/nexa-banner.webp'] },
+          { layout: 'grid-2', images: ['image/nexa-simbolo.webp', 'image/nexa-tipografia.webp'] },
+          { layout: 'full', images: ['image/nexa-paleta.webp'] },
+          { layout: 'grid-3', images: ['image/nexa-watch.webp', 'image/nexa.webp', 'image/nexa-perfil.webp'] },
+          { layout: 'full', images: ['image/nexa-cracha.webp'] },
+          { layout: 'grid-2', images: ['image/nexa-adesivos.webp', 'image/nexa-moletom.webp'] },
+          { layout: 'asymmetric', images: ['image/nexa-fachada.webp', 'image/nexa-poster.webp'] },
+          { layout: 'full', images: ['image/nexa-social-trio.webp'] },
+          { layout: 'grid-2', images: ['image/nexa-post-ia.webp', 'image/nexa-post-nuvem.webp'] }
+        ]
+      },
+
+      'logotipos': {
+        tag: 'Identidade Visual',
+        title: 'Logotipos & Marcas',
+        cover: 'image/logo-espartano.webp',
+        rows: [
+          { layout: 'grid-2', images: ['image/logo-zestly.webp', 'image/logo-reforma.webp'] },
+          { layout: 'grid-2', images: ['image/logo-velho-moinho.webp', 'image/logo-nexa-wise.webp'] },
+          { layout: 'grid-2', images: ['image/logo-paralaxis.webp', 'image/logo-leaf-tea.webp'] },
+          { layout: 'grid-2', images: ['image/logo-espartano.webp', 'image/logo-lumos-ai.webp'] },
+          { layout: 'grid-2', images: ['image/logo-cinephile.webp', 'image/logo-moustache.webp'] },
+          { layout: 'grid-2', images: ['image/logo-alpha.webp', 'image/logo-folio-ac-solar.webp'] }
+        ]
+      },
+
+      'social-criativos': {
+        tag: 'Identidade Visual',
+        title: 'Social Media & Criativos',
+        cover: 'image/social-forbes-1.webp',
+        rows: [
+          { layout: 'grid-2', images: ['image/social-forbes-1.webp', 'image/social-forbes-beconfident.webp'] },
+          { layout: 'grid-2', images: ['image/social-ovelha.webp', 'image/social-quadrangular.webp'] },
+          { layout: 'grid-2', images: ['image/social-american-gothic.webp', 'image/social-liquidez.webp'] }
+        ]
+      },
+
+      'ilustracao': {
+        tag: 'Ilustração',
+        title: 'João de Castelo Verde — Ilustração Editorial',
+        cover: 'image/ilustracoes.webp',
+        rows: [
+          { layout: 'full', images: ['image/castelo-verde-capa.webp'] },
+          { layout: 'grid-3', images: ['image/castelo-verde-urso.webp', 'image/castelo-verde-texugo.webp', 'image/castelo-verde-gato.webp'] },
+          { layout: 'full', images: ['image/castelo-verde-banner.webp'] },
+          { layout: 'grid-3', images: ['image/castelo-verde-coelho.webp', 'image/castelo-verde-lobo.webp', 'image/castelo-verde-albatroz.webp'] }
+        ]
+      }
+    };
+
+    const projectIds = Object.keys(projectsData);
+    const viewedProjects = new Set();
+
+    // ==================== LÓGICA DO CARROSSEL, FILTROS, SWIPE & AUTOPLAY ====================
+    const carouselWrapper = document.getElementById('carouselWrapper');
+    const carouselViewport = document.getElementById('carouselViewport');
     const track = document.getElementById('carouselTrack');
     const allCards = Array.from(track.querySelectorAll('.project-card'));
     const dotsContainer = document.getElementById('carouselDots');
@@ -1393,9 +2222,11 @@
 
     let currentIndex = 0;
     let visibleCards = [...allCards];
+    let autoPlayTimer = null;
+    const AUTOPLAY_DELAY = 4000;
 
     function getCardsPerView() {
-      if (window.innerWidth <= 720) return 1;
+      if (window.innerWidth <= 768) return 1;
       if (window.innerWidth <= 980) return 2;
       return 3;
     }
@@ -1414,6 +2245,7 @@
         dot.addEventListener('click', () => {
           currentIndex = i;
           updateCarousel();
+          resetAutoPlay();
         });
         dotsContainer.appendChild(dot);
       }
@@ -1425,13 +2257,45 @@
       if (currentIndex < 0) currentIndex = 0;
 
       const cardWidth = visibleCards[0]?.getBoundingClientRect().width || 0;
-      const gap = 24;
+      const gap = parseFloat(getComputedStyle(track).gap) || 24;
       const offset = currentIndex * (cardWidth + gap);
       track.style.transform = `translateX(-${offset}px)`;
 
       Array.from(dotsContainer.children).forEach((dot, idx) => {
         dot.classList.toggle('active', idx === currentIndex);
       });
+    }
+
+    function stepNext() {
+      const maxIndex = getMaxIndex();
+      if (maxIndex <= 0) return;
+      currentIndex = currentIndex < maxIndex ? currentIndex + 1 : 0;
+      updateCarousel();
+    }
+
+    function stepPrev() {
+      const maxIndex = getMaxIndex();
+      if (maxIndex <= 0) return;
+      currentIndex = currentIndex > 0 ? currentIndex - 1 : maxIndex;
+      updateCarousel();
+    }
+
+    function stopAutoPlay() {
+      if (autoPlayTimer) {
+        clearInterval(autoPlayTimer);
+        autoPlayTimer = null;
+      }
+    }
+
+    function startAutoPlay() {
+      stopAutoPlay();
+      if (getMaxIndex() <= 0 || document.hidden) return;
+      autoPlayTimer = setInterval(stepNext, AUTOPLAY_DELAY);
+    }
+
+    function resetAutoPlay() {
+      stopAutoPlay();
+      startAutoPlay();
     }
 
     function applyFilter(filter) {
@@ -1453,6 +2317,7 @@
       currentIndex = 0;
       renderDots();
       updateCarousel();
+      resetAutoPlay();
     }
 
     filterButtons.forEach(btn => {
@@ -1466,60 +2331,237 @@
     });
 
     prevBtn.addEventListener('click', () => {
-      currentIndex = currentIndex > 0 ? currentIndex - 1 : getMaxIndex();
-      updateCarousel();
+      stepPrev();
+      resetAutoPlay();
     });
 
     nextBtn.addEventListener('click', () => {
-      currentIndex = currentIndex < getMaxIndex() ? currentIndex + 1 : 0;
-      updateCarousel();
+      stepNext();
+      resetAutoPlay();
+    });
+
+    // Suporte a swipe (deslizar com o dedo) no carrossel mobile
+    let touchStartX = 0;
+    let touchStartY = 0;
+    carouselViewport.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
+      stopAutoPlay();
+    }, { passive: true });
+
+    carouselViewport.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      const dy = e.changedTouches[0].screenY - touchStartY;
+      if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy)) {
+        if (dx < 0) stepNext();
+        else stepPrev();
+      }
+      startAutoPlay();
+    }, { passive: true });
+
+    carouselWrapper.addEventListener('mouseenter', stopAutoPlay);
+    carouselWrapper.addEventListener('mouseleave', startAutoPlay);
+    dotsContainer.addEventListener('mouseenter', stopAutoPlay);
+    dotsContainer.addEventListener('mouseleave', startAutoPlay);
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stopAutoPlay();
+      else if (!behanceModal.classList.contains('open')) startAutoPlay();
     });
 
     window.addEventListener('resize', () => {
       renderDots();
       updateCarousel();
+      resetAutoPlay();
     });
 
     renderDots();
     updateCarousel();
+    startAutoPlay();
 
-    // ==================== MODAL DE DETALHES ====================
-    const modal = document.getElementById('projectModal');
-    const modalClose = document.getElementById('modalClose');
-    const modalMedia = document.getElementById('modalMedia');
-    const modalTag = document.getElementById('modalTag');
-    const modalTitle = document.getElementById('modalTitle');
-    const modalDesc = document.getElementById('modalDesc');
+    // ==================== GALERIA BEHANCE & LIGHTBOX ====================
+    const behanceModal = document.getElementById('behanceModal');
+    const behanceClose = document.getElementById('behanceClose');
+    const behanceTopTitle = document.getElementById('behanceTopTitle');
+    const behanceTopTag = document.getElementById('behanceTopTag');
+    const behanceGallery = document.getElementById('behanceGallery');
+    const behanceOtherHeading = document.getElementById('behanceOtherHeading');
+    const behanceOtherSub = document.getElementById('behanceOtherSub');
+    const behanceOtherGrid = document.getElementById('behanceOtherGrid');
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxClose = document.getElementById('lightboxClose');
+    const lightboxPrev = document.getElementById('lightboxPrev');
+    const lightboxNext = document.getElementById('lightboxNext');
+
+    let currentZoomList = [];
+    let currentZoomIndex = 0;
+
+    function handleMissingImage(imgEl, src) {
+      const tile = imgEl.closest('.behance-tile');
+      tile.style.cursor = 'default';
+      tile.removeAttribute('data-zoom-src');
+      tile.innerHTML = `
+        <div class="behance-missing-slot">
+          <div>Prancha aguardando arquivo na pasta</div>
+          <code>${src}</code>
+        </div>
+      `;
+    }
+
+    function openLightbox(src) {
+      const validTiles = Array.from(behanceGallery.querySelectorAll('.behance-tile[data-zoom-src]'));
+      currentZoomList = validTiles.map(t => t.dataset.zoomSrc);
+      currentZoomIndex = Math.max(0, currentZoomList.indexOf(src));
+      lightboxImg.src = currentZoomList[currentZoomIndex];
+      lightbox.classList.add('open');
+      lightbox.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      lightbox.setAttribute('aria-hidden', 'true');
+    }
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    lightboxPrev.addEventListener('click', () => {
+      if (!currentZoomList.length) return;
+      currentZoomIndex = (currentZoomIndex - 1 + currentZoomList.length) % currentZoomList.length;
+      lightboxImg.src = currentZoomList[currentZoomIndex];
+    });
+
+    lightboxNext.addEventListener('click', () => {
+      if (!currentZoomList.length) return;
+      currentZoomIndex = (currentZoomIndex + 1) % currentZoomList.length;
+      lightboxImg.src = currentZoomList[currentZoomIndex];
+    });
+
+    // Swipe no lightbox mobile
+    let lbTouchStartX = 0;
+    lightbox.addEventListener('touchstart', (e) => {
+      lbTouchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    lightbox.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].screenX - lbTouchStartX;
+      if (Math.abs(dx) > 45) {
+        if (dx < 0) lightboxNext.click();
+        else lightboxPrev.click();
+      }
+    }, { passive: true });
+
+    function openBehanceProject(projectId) {
+      const data = projectsData[projectId];
+      if (!data) return;
+
+      stopAutoPlay();
+      viewedProjects.add(projectId);
+
+      behanceTopTitle.textContent = data.title;
+      behanceTopTag.textContent = data.tag;
+
+      behanceGallery.innerHTML = data.rows.map(row => `
+        <div class="behance-row behance-row--${row.layout}">
+          ${row.images.map(src => `
+            <div class="behance-tile" data-zoom-src="${src}">
+              <img src="${src}" alt="${data.title}" onerror="handleMissingImage(this, '${src}')" />
+              <span class="behance-zoom-badge" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  <line x1="11" y1="8" x2="11" y2="14"></line>
+                  <line x1="8" y1="11" x2="14" y2="11"></line>
+                </svg>
+              </span>
+            </div>
+          `).join('')}
+        </div>
+      `).join('');
+
+      behanceGallery.querySelectorAll('.behance-tile').forEach(tile => {
+        tile.addEventListener('click', () => {
+          const src = tile.getAttribute('data-zoom-src');
+          if (src) openLightbox(src);
+        });
+      });
+
+      const unviewedIds = projectIds.filter(id => id !== projectId && !viewedProjects.has(id));
+      const referenceIds = unviewedIds.length > 0
+        ? unviewedIds
+        : projectIds.filter(id => id !== projectId);
+
+      if (unviewedIds.length > 0) {
+        behanceOtherHeading.textContent = 'Outros projetos ainda não visualizados';
+        behanceOtherSub.textContent = `${unviewedIds.length} ${unviewedIds.length === 1 ? 'projeto restante' : 'projetos restantes'}`;
+      } else {
+        behanceOtherHeading.textContent = 'Explorar outros projetos';
+        behanceOtherSub.textContent = 'Você já visualizou todos — reveja quando quiser';
+      }
+
+      behanceOtherGrid.innerHTML = referenceIds.map(id => {
+        const item = projectsData[id];
+        return `
+          <button type="button" class="behance-other-card" data-open-id="${id}">
+            <div class="behance-other-thumb">
+              <img src="${item.cover}" alt="${item.title}" />
+            </div>
+            <div class="behance-other-info">
+              <small>${item.tag}</small>
+              <strong>${item.title}</strong>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      behanceOtherGrid.querySelectorAll('[data-open-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          openBehanceProject(btn.dataset.openId);
+        });
+      });
+
+      behanceModal.classList.add('open');
+      behanceModal.setAttribute('aria-hidden', 'false');
+      behanceModal.scrollTop = 0;
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeBehanceModal() {
+      behanceModal.classList.remove('open');
+      behanceModal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      startAutoPlay();
+    }
 
     allCards.forEach(card => {
       card.addEventListener('click', () => {
-        const img = card.querySelector('.project-media img');
-        modalMedia.innerHTML = img
-          ? `<img src="${img.src}" alt="${img.alt}" />`
-          : `<div class="image-placeholder"><span>Adicione a imagem deste projeto no HTML</span></div>`;
-        modalTag.textContent = card.dataset.tag;
-        modalTitle.textContent = card.dataset.title;
-        modalDesc.textContent = card.dataset.desc;
-        modal.classList.add('open');
-        modal.setAttribute('aria-hidden', 'false');
+        openBehanceProject(card.dataset.projectId);
       });
     });
 
-    function closeModal() {
-      modal.classList.remove('open');
-      modal.setAttribute('aria-hidden', 'true');
-    }
+    behanceClose.addEventListener('click', closeBehanceModal);
 
-    modalClose.addEventListener('click', closeModal);
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) closeModal();
+    behanceModal.addEventListener('click', (e) => {
+      if (e.target === behanceModal) closeBehanceModal();
     });
 
-    // ==================== FORMULÁRIO ====================
-    document.getElementById('contactForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      document.getElementById('formFeedback').style.display = 'block';
-      e.target.reset();
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mainNav.classList.contains('open')) {
+        closeMobileMenu();
+      }
+      if (lightbox.classList.contains('open')) {
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') lightboxPrev.click();
+        if (e.key === 'ArrowRight') lightboxNext.click();
+        return;
+      }
+      if (e.key === 'Escape' && behanceModal.classList.contains('open')) {
+        closeBehanceModal();
+      }
     });
   </script>
 </body>
