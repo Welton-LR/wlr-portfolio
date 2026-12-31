@@ -64,10 +64,11 @@
     header {
       position: sticky;
       top: 0;
-      z-index: 100;
-      padding: 22px 0;
-      background: rgba(2, 2, 2, 0.72);
+      z-index: 120;
+      padding: 20px 0;
+      background: rgba(2, 2, 2, 0.78);
       backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid rgba(234, 234, 236, 0.06);
     }
 
@@ -76,6 +77,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 20px;
+      position: relative;
     }
 
     .logo-link {
@@ -84,6 +86,7 @@
       gap: 12px;
       text-decoration: none;
       color: var(--white);
+      z-index: 130;
     }
 
     .logo-svg {
@@ -113,6 +116,7 @@
       border-radius: 999px;
       border: 1.5px solid rgba(255, 255, 255, 0.75);
       transition: all 0.25s ease;
+      text-align: center;
     }
 
     .nav-pill:hover {
@@ -142,10 +146,59 @@
       color: var(--white);
     }
 
+    /* Botão Hambúrguer (oculto no desktop) */
+    .menu-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(234, 234, 236, 0.22);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--white);
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 5px;
+      z-index: 130;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .menu-toggle:hover {
+      border-color: var(--orange);
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 20px;
+      height: 2px;
+      background-color: var(--white);
+      border-radius: 2px;
+      transition: transform 0.28s ease, opacity 0.2s ease;
+    }
+
+    .menu-toggle.active {
+      border-color: var(--orange);
+      background: rgba(245, 101, 47, 0.14);
+    }
+
+    .menu-toggle.active span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .menu-toggle.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .menu-toggle.active span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
     /* ==================== HERO SECTION ==================== */
     .hero {
       position: relative;
       min-height: calc(100vh - 86px);
+      min-height: calc(100svh - 86px);
       display: flex;
       align-items: center;
       padding: 80px 0 100px;
@@ -243,11 +296,11 @@
 
     .scroll-hint {
       position: absolute;
-      bottom: 28px;
+      bottom: 24px;
       left: 50%;
       transform: translateX(-50%);
       color: rgba(234, 234, 236, 0.55);
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       text-decoration: none;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -259,7 +312,7 @@
 
     .scroll-line {
       width: 2px;
-      height: 24px;
+      height: 22px;
       background: linear-gradient(to bottom, var(--orange), transparent);
     }
 
@@ -570,6 +623,7 @@
       justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
+      z-index: 5;
       transition: all 0.2s ease;
     }
 
@@ -589,7 +643,7 @@
       grid-auto-flow: column;
       grid-auto-columns: calc((100% - 48px) / 3);
       gap: 24px;
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .project-card {
@@ -648,7 +702,6 @@
       background: linear-gradient(to top, rgba(2, 2, 2, 0.9) 0%, rgba(2, 2, 2, 0.38) 65%, transparent 100%);
       color: var(--white);
     }
-
 
     .project-title {
       font-size: 1.25rem;
@@ -827,77 +880,95 @@
     .contact-info p {
       color: rgba(234, 234, 236, 0.78);
       font-size: 1rem;
-      margin-bottom: 28px;
+      line-height: 1.65;
     }
 
-    .social-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .social-pill {
-      text-decoration: none;
-      color: var(--white);
-      border: 1.5px solid rgba(234, 234, 236, 0.35);
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 0.9rem;
-      font-weight: 500;
-      transition: all 0.25s ease;
-    }
-
-    .social-pill:hover {
-      border-color: var(--orange);
-      background-color: var(--orange);
-    }
-
-    .contact-form {
+    .contact-channels {
       display: grid;
       gap: 14px;
     }
 
-    .contact-form input,
-    .contact-form textarea {
-      width: 100%;
-      font-family: 'Figtree', sans-serif;
-      font-size: 0.96rem;
-      padding: 14px 18px;
-      border-radius: 14px;
-      border: 1px solid rgba(234, 234, 236, 0.16);
-      background-color: rgba(2, 2, 2, 0.65);
+    .channel-card {
+      text-decoration: none;
       color: var(--white);
-      outline: none;
-      transition: border-color 0.2s ease;
+      background: rgba(2, 2, 2, 0.62);
+      border: 1px solid rgba(234, 234, 236, 0.14);
+      border-radius: 18px;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
     }
 
-    .contact-form input:focus,
-    .contact-form textarea:focus {
+    .channel-card:hover {
+      transform: translateX(6px);
+      border-color: var(--orange);
+      background: rgba(2, 2, 2, 0.88);
+    }
+
+    .channel-card--blue:hover {
       border-color: var(--blue-vivid);
     }
 
-    .contact-form button {
-      font-family: 'Figtree', sans-serif;
-      font-size: 1rem;
-      font-weight: 700;
-      padding: 15px 28px;
-      border: none;
-      border-radius: 999px;
-      background: var(--gradient-brand);
+    .channel-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .channel-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
       color: var(--white);
-      cursor: pointer;
-      transition: opacity 0.25s ease, transform 0.2s ease;
     }
 
-    .contact-form button:hover {
-      opacity: 0.92;
-      transform: translateY(-2px);
+    .channel-card:hover .channel-icon {
+      background: var(--orange);
+      border-color: var(--orange);
     }
 
-    .form-feedback {
-      font-size: 0.9rem;
-      color: #6ee7b7;
-      display: none;
+    .channel-card--blue:hover .channel-icon {
+      background: var(--blue-vivid);
+      border-color: var(--blue-vivid);
+    }
+
+    .channel-text {
+      min-width: 0;
+    }
+
+    .channel-text strong {
+      display: block;
+      font-size: 1.04rem;
+      font-weight: 700;
+    }
+
+    .channel-text span {
+      display: block;
+      font-size: 0.86rem;
+      color: rgba(234, 234, 236, 0.65);
+      overflow-wrap: anywhere;
+    }
+
+    .channel-arrow {
+      font-size: 1.15rem;
+      color: rgba(234, 234, 236, 0.55);
+      flex-shrink: 0;
+      transition: transform 0.25s ease, color 0.25s ease;
+    }
+
+    .channel-card:hover .channel-arrow {
+      transform: translateX(4px);
+      color: var(--white);
     }
 
     footer {
@@ -1046,7 +1117,6 @@
       box-shadow: 0 32px 90px rgba(0, 0, 0, 0.7);
     }
 
-    /* Grade da Galeria estilo Behance (full, 2 colunas, 3 colunas, assimétrica) */
     .behance-gallery {
       padding: 12px;
       display: flex;
@@ -1153,7 +1223,6 @@
       font-size: 0.78rem;
     }
 
-    /* Rodapé com referência aos outros projetos */
     .behance-footer {
       padding: 44px 36px 48px;
       background: #141414;
@@ -1306,6 +1375,18 @@
     .lightbox-next { right: 20px; top: 50%; transform: translateY(-50%); }
 
     /* ==================== RESPONSIVIDADE ==================== */
+    @media (hover: none) {
+      .project-open-hint {
+        opacity: 1;
+        transform: translateX(0);
+      }
+
+      .behance-zoom-badge {
+        opacity: 0.9;
+        transform: translateY(0);
+      }
+    }
+
     @media (max-width: 980px) {
       .carousel-track {
         grid-auto-columns: calc((100% - 24px) / 2);
@@ -1321,45 +1402,68 @@
       }
     }
 
-    @media (max-width: 760px) {
-      .about-card {
-        grid-template-columns: 1fr;
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 18px;
       }
 
-      .about-photo-col {
-        min-height: 290px;
-        max-height: 340px;
+      /* Header compacto + Menu Hambúrguer Mobile */
+      header {
+        padding: 14px 0;
       }
 
-      .about-info-col {
-        padding: 28px 24px;
+      .logo-svg {
+        width: 38px;
       }
 
-      .behance-row--grid-2,
-      .behance-row--grid-3,
-      .behance-row--asymmetric {
-        grid-template-columns: 1fr;
+      .menu-toggle {
+        display: inline-flex;
       }
 
-      .behance-footer {
-        padding: 28px 20px 32px;
-      }
-
-      .behance-category-pill {
-        display: none;
-      }
-    }
-
-    @media (max-width: 720px) {
-      .nav-wrapper {
+      .nav-pills {
+        position: fixed;
+        top: 72px;
+        left: 16px;
+        right: 16px;
+        background: rgba(14, 14, 16, 0.97);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border: 1px solid rgba(234, 234, 236, 0.14);
+        border-radius: 22px;
+        padding: 18px;
         flex-direction: column;
-        align-items: flex-start;
+        align-items: stretch;
+        gap: 10px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px) scale(0.98);
+        transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+        z-index: 115;
+      }
+
+      .nav-pills.open {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0) scale(1);
+      }
+
+      .nav-pill {
+        width: 100%;
+        padding: 12px 18px;
+        font-size: 0.98rem;
+      }
+
+      /* Hero Mobile */
+      .hero {
+        min-height: calc(100svh - 72px);
+        padding: 44px 0 88px;
       }
 
       .hero-content {
         flex-direction: column;
         text-align: center;
-        gap: 22px;
+        gap: 20px;
       }
 
       .hero-left {
@@ -1371,21 +1475,210 @@
       }
 
       .hero-divider {
-        width: 120px;
+        width: 110px;
         height: 5px;
       }
 
-      .carousel-track {
-        grid-auto-columns: 100%;
+      .hero-subtitle-bar {
+        margin-top: 32px;
+        gap: 10px 14px;
+      }
+
+      .hero-tag {
+        font-size: 0.88rem;
+      }
+
+      /* Sobre mim Mobile */
+      .about-section {
+        padding: 64px 0;
+      }
+
+      .section-header-dark {
+        margin-bottom: 24px;
+      }
+
+      .about-card {
+        grid-template-columns: 1fr;
+        border-radius: 22px;
+      }
+
+      .about-photo-col {
+        min-height: 270px;
+        max-height: 330px;
+      }
+
+      .about-watermark {
+        width: 30px;
+        top: 16px;
+        left: 16px;
+      }
+
+      .about-info-col {
+        padding: 24px 20px 28px;
+      }
+
+      /* Portfólio & Carrossel Mobile */
+      .portfolio-section {
+        padding: 68px 0;
+      }
+
+      .portfolio-top {
+        gap: 16px;
+        margin-bottom: 26px;
+      }
+
+      .filter-tabs {
+        width: 100%;
+        gap: 8px;
+      }
+
+      .filter-btn {
+        font-size: 0.84rem;
+        padding: 8px 15px;
+      }
+
+      .carousel-wrapper {
+        gap: 0;
       }
 
       .carousel-arrow {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
         width: 38px;
         height: 38px;
+        background: rgba(255, 255, 255, 0.92);
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+      }
+
+      #prevBtn { left: 10px; }
+      #nextBtn { right: 10px; }
+
+      .carousel-track {
+        grid-auto-columns: 100%;
+        gap: 16px;
+      }
+
+      .project-open-hint {
+        opacity: 1;
+        transform: translateX(0);
+      }
+
+      .carousel-dots {
+        margin-top: 24px;
+        gap: 10px;
+      }
+
+      /* Serviços Mobile */
+      .services-section {
+        padding: 64px 0;
+      }
+
+      .services-grid {
+        gap: 24px;
+      }
+
+      .service-item {
+        padding: 20px;
+      }
+
+      /* Contato & Footer Mobile */
+      .contact-section {
+        padding: 68px 0 40px;
       }
 
       .contact-box {
-        padding: 32px 24px;
+        padding: 28px 20px;
+        gap: 26px;
+        border-radius: 22px;
+      }
+
+      .channel-card {
+        padding: 15px 16px;
+      }
+
+      .channel-icon {
+        width: 40px;
+        height: 40px;
+      }
+
+      footer {
+        margin-top: 40px;
+        padding-top: 22px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        font-size: 0.84rem;
+      }
+
+      /* Behance Modal Mobile */
+      .behance-backdrop {
+        padding: 0 10px 44px;
+      }
+
+      .behance-topbar {
+        padding: 12px 14px;
+        gap: 10px;
+      }
+
+      .behance-category-pill {
+        display: none;
+      }
+
+      .behance-canvas {
+        margin-top: 14px;
+        border-radius: 16px;
+      }
+
+      .behance-gallery {
+        padding: 8px;
+        gap: 8px;
+      }
+
+      .behance-row {
+        gap: 8px;
+      }
+
+      .behance-row--grid-2,
+      .behance-row--grid-3,
+      .behance-row--asymmetric {
+        grid-template-columns: 1fr;
+      }
+
+      .behance-zoom-badge {
+        opacity: 0.9;
+        transform: translateY(0);
+      }
+
+      .behance-footer {
+        padding: 26px 16px 30px;
+      }
+
+      /* Lightbox Mobile */
+      .lightbox-backdrop {
+        padding: 14px;
+      }
+
+      .lightbox-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 1.2rem;
+      }
+
+      .lightbox-close { top: 14px; right: 14px; }
+      .lightbox-prev { left: 10px; }
+      .lightbox-next { right: 10px; }
+    }
+
+    @media (max-width: 480px) {
+      .about-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .btn-contact-black,
+      .btn-portfolio-outline {
+        width: 100%;
       }
     }
   </style>
@@ -1402,7 +1695,13 @@
         </svg>
       </a>
 
-      <nav class="nav-pills" aria-label="Navegação principal">
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mainNav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav-pills" id="mainNav" aria-label="Navegação principal">
         <a href="#sobre" class="nav-pill">Sobre mim</a>
         <a href="#portfolio" class="nav-pill" data-nav-filter="identidade">Identidade Visual</a>
         <a href="#portfolio" class="nav-pill nav-pill--orange" data-nav-filter="ilustracao">Ilustração</a>
@@ -1519,14 +1818,14 @@
         </div>
       </div>
 
-      <div class="carousel-wrapper">
+      <div class="carousel-wrapper" id="carouselWrapper">
         <button class="carousel-arrow" id="prevBtn" aria-label="Projeto anterior">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="15 18 9 12 15 6"></polyline>
           </svg>
         </button>
 
-        <div class="carousel-viewport">
+        <div class="carousel-viewport" id="carouselViewport">
           <div class="carousel-track" id="carouselTrack">
 
             <!-- PROJETO 1 -->
@@ -1571,6 +1870,7 @@
               <div class="project-overlay">
                 <h3 class="project-title">NexaWise — Branding</h3>
                 <p class="project-desc">
+                  <span>Identidade visual e ecossistema tech.</span>
                   <span class="project-open-hint">Abrir →</span>
                 </p>
               </div>
@@ -1683,24 +1983,59 @@
         <div class="contact-info">
           <h2>Vamos construir algo <span>incrível</span> juntos?</h2>
           <p>
-            Precisa de uma nova identidade visual, ilustração ou desenvolvimento web para o seu projeto? Envie uma mensagem ou conecte-se pelas redes.
+            Precisa de uma nova identidade visual, ilustração ou desenvolvimento web para o seu projeto? Fale comigo diretamente pelos canais abaixo.
           </p>
-
-          <div class="social-links">
-            <a href="https://wa.me/5500000000000" target="_blank" rel="noopener" class="social-pill">WhatsApp</a>
-            <a href="https://instagram.com/" target="_blank" rel="noopener" class="social-pill">Instagram</a>
-            <a href="https://behance.net/" target="_blank" rel="noopener" class="social-pill">Behance</a>
-            <a href="https://linkedin.com/" target="_blank" rel="noopener" class="social-pill">LinkedIn</a>
-          </div>
         </div>
 
-        <form class="contact-form" id="contactForm">
-          <input type="text" placeholder="Seu nome" required />
-          <input type="email" placeholder="Seu melhor e-mail" required />
-          <textarea rows="4" placeholder="Conte um pouco sobre o seu projeto..." required></textarea>
-          <button type="submit">Enviar mensagem</button>
-          <p class="form-feedback" id="formFeedback">Mensagem preparada! Integre este formulário ao seu e-mail ou WhatsApp.</p>
-        </form>
+        <div class="contact-channels">
+          <!-- WhatsApp -->
+          <a href="https://wa.me/5561992663707" target="_blank" rel="noopener" class="channel-card">
+            <div class="channel-left">
+              <span class="channel-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                </svg>
+              </span>
+              <div class="channel-text">
+                <strong>WhatsApp</strong>
+                <span>(61) 99266-3707</span>
+              </div>
+            </div>
+            <span class="channel-arrow" aria-hidden="true">→</span>
+          </a>
+
+          <!-- Behance -->
+          <a href="https://www.behance.net/weltonrdesigner" target="_blank" rel="noopener" class="channel-card channel-card--blue">
+            <div class="channel-left">
+              <span class="channel-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M22 7h-7V5h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14H15.97c.13 3.211 3.483 3.312 4.588 2.029h3.168zm-7.686-4h4.965c-.105-1.547-1.136-2.219-2.477-2.219-1.466 0-2.277.768-2.488 2.219zm-9.574 6.988H0V5.021h6.953c5.476.081 5.58 5.444 2.72 6.906 3.461 1.26 3.577 8.061-3.207 8.061zM3 11h3.584c2.508 0 2.906-3-.312-3H3v3zm3.391 3H3v3.016h3.341c3.055 0 2.868-3.016.05-3.016z"/>
+                </svg>
+              </span>
+              <div class="channel-text">
+                <strong>Behance</strong>
+                <span>behance.net/weltonrdesigner</span>
+              </div>
+            </div>
+            <span class="channel-arrow" aria-hidden="true">→</span>
+          </a>
+
+          <!-- LinkedIn -->
+          <a href="https://www.linkedin.com/in/welton-l-rodrigues-903b05222/" target="_blank" rel="noopener" class="channel-card">
+            <div class="channel-left">
+              <span class="channel-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                </svg>
+              </span>
+              <div class="channel-text">
+                <strong>LinkedIn</strong>
+                <span>Welton L. Rodrigues</span>
+              </div>
+            </div>
+            <span class="channel-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
       </div>
 
       <footer>
@@ -1760,6 +2095,33 @@
   <script>
     // Atualiza ano no rodapé
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ==================== MENU HAMBÚRGUER MOBILE ====================
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+
+    function closeMobileMenu() {
+      mainNav.classList.remove('open');
+      menuToggle.classList.remove('active');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    }
+
+    menuToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = mainNav.classList.toggle('open');
+      menuToggle.classList.toggle('active', isOpen);
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    mainNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', closeMobileMenu);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (mainNav.classList.contains('open') && !mainNav.contains(e.target) && !menuToggle.contains(e.target)) {
+        closeMobileMenu();
+      }
+    });
 
     // ==================== CONFIGURAÇÃO DAS GALERIAS POR PROJETO ====================
     const projectsData = {
@@ -1846,7 +2208,9 @@
     const projectIds = Object.keys(projectsData);
     const viewedProjects = new Set();
 
-    // ==================== LÓGICA DO CARROSSEL & FILTROS ====================
+    // ==================== LÓGICA DO CARROSSEL, FILTROS, SWIPE & AUTOPLAY ====================
+    const carouselWrapper = document.getElementById('carouselWrapper');
+    const carouselViewport = document.getElementById('carouselViewport');
     const track = document.getElementById('carouselTrack');
     const allCards = Array.from(track.querySelectorAll('.project-card'));
     const dotsContainer = document.getElementById('carouselDots');
@@ -1858,9 +2222,11 @@
 
     let currentIndex = 0;
     let visibleCards = [...allCards];
+    let autoPlayTimer = null;
+    const AUTOPLAY_DELAY = 4000;
 
     function getCardsPerView() {
-      if (window.innerWidth <= 720) return 1;
+      if (window.innerWidth <= 768) return 1;
       if (window.innerWidth <= 980) return 2;
       return 3;
     }
@@ -1879,6 +2245,7 @@
         dot.addEventListener('click', () => {
           currentIndex = i;
           updateCarousel();
+          resetAutoPlay();
         });
         dotsContainer.appendChild(dot);
       }
@@ -1890,13 +2257,45 @@
       if (currentIndex < 0) currentIndex = 0;
 
       const cardWidth = visibleCards[0]?.getBoundingClientRect().width || 0;
-      const gap = 24;
+      const gap = parseFloat(getComputedStyle(track).gap) || 24;
       const offset = currentIndex * (cardWidth + gap);
       track.style.transform = `translateX(-${offset}px)`;
 
       Array.from(dotsContainer.children).forEach((dot, idx) => {
         dot.classList.toggle('active', idx === currentIndex);
       });
+    }
+
+    function stepNext() {
+      const maxIndex = getMaxIndex();
+      if (maxIndex <= 0) return;
+      currentIndex = currentIndex < maxIndex ? currentIndex + 1 : 0;
+      updateCarousel();
+    }
+
+    function stepPrev() {
+      const maxIndex = getMaxIndex();
+      if (maxIndex <= 0) return;
+      currentIndex = currentIndex > 0 ? currentIndex - 1 : maxIndex;
+      updateCarousel();
+    }
+
+    function stopAutoPlay() {
+      if (autoPlayTimer) {
+        clearInterval(autoPlayTimer);
+        autoPlayTimer = null;
+      }
+    }
+
+    function startAutoPlay() {
+      stopAutoPlay();
+      if (getMaxIndex() <= 0 || document.hidden) return;
+      autoPlayTimer = setInterval(stepNext, AUTOPLAY_DELAY);
+    }
+
+    function resetAutoPlay() {
+      stopAutoPlay();
+      startAutoPlay();
     }
 
     function applyFilter(filter) {
@@ -1918,6 +2317,7 @@
       currentIndex = 0;
       renderDots();
       updateCarousel();
+      resetAutoPlay();
     }
 
     filterButtons.forEach(btn => {
@@ -1931,22 +2331,53 @@
     });
 
     prevBtn.addEventListener('click', () => {
-      currentIndex = currentIndex > 0 ? currentIndex - 1 : getMaxIndex();
-      updateCarousel();
+      stepPrev();
+      resetAutoPlay();
     });
 
     nextBtn.addEventListener('click', () => {
-      currentIndex = currentIndex < getMaxIndex() ? currentIndex + 1 : 0;
-      updateCarousel();
+      stepNext();
+      resetAutoPlay();
+    });
+
+    // Suporte a swipe (deslizar com o dedo) no carrossel mobile
+    let touchStartX = 0;
+    let touchStartY = 0;
+    carouselViewport.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
+      stopAutoPlay();
+    }, { passive: true });
+
+    carouselViewport.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      const dy = e.changedTouches[0].screenY - touchStartY;
+      if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy)) {
+        if (dx < 0) stepNext();
+        else stepPrev();
+      }
+      startAutoPlay();
+    }, { passive: true });
+
+    carouselWrapper.addEventListener('mouseenter', stopAutoPlay);
+    carouselWrapper.addEventListener('mouseleave', startAutoPlay);
+    dotsContainer.addEventListener('mouseenter', stopAutoPlay);
+    dotsContainer.addEventListener('mouseleave', startAutoPlay);
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stopAutoPlay();
+      else if (!behanceModal.classList.contains('open')) startAutoPlay();
     });
 
     window.addEventListener('resize', () => {
       renderDots();
       updateCarousel();
+      resetAutoPlay();
     });
 
     renderDots();
     updateCarousel();
+    startAutoPlay();
 
     // ==================== GALERIA BEHANCE & LIGHTBOX ====================
     const behanceModal = document.getElementById('behanceModal');
@@ -2010,10 +2441,25 @@
       lightboxImg.src = currentZoomList[currentZoomIndex];
     });
 
+    // Swipe no lightbox mobile
+    let lbTouchStartX = 0;
+    lightbox.addEventListener('touchstart', (e) => {
+      lbTouchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    lightbox.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].screenX - lbTouchStartX;
+      if (Math.abs(dx) > 45) {
+        if (dx < 0) lightboxNext.click();
+        else lightboxPrev.click();
+      }
+    }, { passive: true });
+
     function openBehanceProject(projectId) {
       const data = projectsData[projectId];
       if (!data) return;
 
+      stopAutoPlay();
       viewedProjects.add(projectId);
 
       behanceTopTitle.textContent = data.title;
@@ -2088,6 +2534,7 @@
       behanceModal.classList.remove('open');
       behanceModal.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
+      startAutoPlay();
     }
 
     allCards.forEach(card => {
@@ -2103,6 +2550,9 @@
     });
 
     document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mainNav.classList.contains('open')) {
+        closeMobileMenu();
+      }
       if (lightbox.classList.contains('open')) {
         if (e.key === 'Escape') closeLightbox();
         if (e.key === 'ArrowLeft') lightboxPrev.click();
@@ -2112,13 +2562,6 @@
       if (e.key === 'Escape' && behanceModal.classList.contains('open')) {
         closeBehanceModal();
       }
-    });
-
-    // ==================== FORMULÁRIO ====================
-    document.getElementById('contactForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      document.getElementById('formFeedback').style.display = 'block';
-      e.target.reset();
     });
   </script>
 </body>
